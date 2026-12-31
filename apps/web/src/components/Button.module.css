@@ -1,0 +1,22 @@
+.button {
+  --edge: var(--me-edge); --h: 6px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--me); color: #fff; box-shadow: 0 var(--h) 0 var(--edge);
+  transition: transform 80ms, box-shadow 80ms; user-select: none;
+}
+.button:active:not(:disabled) { transform: translateY(calc(var(--h) - 2px)); box-shadow: 0 2px 0 var(--edge); }
+.button:disabled { background: var(--off); color: var(--off-text); box-shadow: none; }
+
+.big { min-height: 62px; border-radius: 22px; font: 700 23px/1.1 var(--title); padding: 4px 16px 0; }
+.medium { --h: 5px; min-height: 56px; border-radius: 20px; font: 700 21px/1.1 var(--title); padding: 4px 10px 0; }
+.small { --h: 4px; min-height: 46px; border-radius: 16px; font: 700 16px/1.2 var(--text); padding: 0 16px; }
+
+.white { background: #fff; color: var(--ink); --edge: var(--sky-edge); }
+.sun { background: var(--sun); color: var(--ink); --edge: var(--sun-edge); }
+.butter { background: var(--butter); color: var(--ink); --edge: var(--butter-edge); }
+.mint { background: var(--mint); color: var(--ink); --edge: var(--mint-edge); }
+.sky { background: var(--sky); color: var(--ink); --edge: var(--sky-edge); }
+.ink { background: var(--ink); color: #fff; --edge: var(--ink); --h: 0px; }
+.ink:active:not(:disabled) { transform: none; box-shadow: none; opacity: .85; }
+
+.link { min-height: 44px; padding: 0 10px; font: 700 17px/1.2 var(--text); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; justify-content: center; }

@@ -1,0 +1,22 @@
+.home { min-height: 100dvh; background: var(--sun); display: flex; flex-direction: column; overflow: hidden; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 0; }
+.logo { font: 800 32px/44px var(--title); letter-spacing: -.5px; }
+.art { position: relative; margin: 36px auto 0; width: 326px; height: 276px; transform: rotate(-4deg); flex-shrink: 0; }
+.rail { position: absolute; top: -20px; width: 14px; height: 340px; border-radius: 7px; background: var(--ink); }
+.words { position: relative; display: flex; flex-direction: column; gap: 18px; }
+.words div { display: flex; gap: 6px; justify-content: center; }
+.words span { width: 74px; height: 74px; border-radius: 18px; background: #fff; box-shadow: 0 6px 0 var(--ink); font: 800 46px/80px var(--title); text-align: center; }
+.hop { animation: hop 3.6s ease-in-out infinite; }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 75% { transform: translateY(-10px); } 88% { transform: translateY(0); } }
+
+.panel { position: relative; flex: 1; margin-top: 26px; background: #fff; border-radius: 32px 32px 0 0; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+.panel h1 { font: 800 29px/32px var(--title); letter-spacing: -.4px; }
+.friend, .way { transition: transform 80ms, box-shadow 80ms; }
+.friend { display: flex; align-items: center; gap: 14px; background: var(--me); color: #fff; border-radius: 22px; box-shadow: 0 6px 0 var(--me-edge); padding: 18px; }
+.friend:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--me-edge); }
+.friend b { display: block; font: 700 22px/26px var(--title); }
+.friend span span { display: block; margin-top: 2px; font-size: 15px; line-height: 22px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.way { display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 20px; padding: 20px 4px 17px; font: 700 18px/22px var(--title); background: var(--bg); box-shadow: 0 5px 0 var(--edge); }
+.way:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge); }
+@media (max-height: 760px) { .art { margin-top: 14px; height: 176px; } .words { gap: 14px; } }

@@ -1,0 +1,33 @@
+{
+  "name": "@rungle/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "node build.mjs",
+    "start": "node dist/index.js",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fastify/cors": "^11.4.3",
+    "@rungle/shared": "^1.0.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "google-auth-library": "^11.4.1",
+    "obscenity": "^0.4.6",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "pino-pretty": "^13.2.0",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.18"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up a game</title>
+<script src="./support.js"></script>
+<script src="./words4.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#DDE6FF;color:#1D1B3A;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;padding:14px 20px 24px;gap:20px;overflow:hidden">
+<header style="display:flex;align-items:center;gap:4px;margin-left:-10px">
+<a href="Main.dc.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1D1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin:0;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:44px">Set up your ladder</h1>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:17px;font-weight:700">Letters in each word</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<sc-for list="{{lengths}}" as="l" hint-placeholder-count="4"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.n}}</button></sc-for>
+</div>
+</section>
+
+<section style="background:#fff;border-radius:26px;padding:8px 8px 20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#EFF3FF;border-radius:20px;padding:4px">
+<button onClick="{{suggest}}" style="{{sugStyle}}">Suggest words</button>
+<button onClick="{{own}}" style="{{ownStyle}}">Pick our own</button>
+</div>
+<sc-if value="{{isSuggest}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;gap:6px"><sc-for list="{{endTiles}}" as="t" hint-placeholder-count="4"><div style="{{t.style}}">{{t.ch}}</div></sc-for></div>
+<div style="font-weight:700;font-size:15px">{{gap}}</div>
+<div style="display:flex;gap:6px"><sc-for list="{{startTiles}}" as="t" hint-placeholder-count="4"><div style="{{t.style}}">{{t.ch}}</div></sc-for></div>
+<button onClick="{{shuffle}}" style="margin-top:4px;height:48px;padding:0 22px;border:0;border-radius:18px;background:#FFE28A;box-shadow:0 4px 0 #E3B62B;color:#1D1B3A;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer">Show another pair</button>
+</div>
+</sc-if>
+<sc-if value="{{isOwn}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding:0 10px">
+<label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px">Start word<input value="{{a}}" onChange="{{setA}}" maxlength="6" autocapitalize="characters" style="height:54px;box-sizing:border-box;width:100%;border:3px solid #C3CFF5;border-radius:16px;padding:0 16px;font:800 28px 'Baloo 2',system-ui,sans-serif;letter-spacing:6px;color:#1D1B3A;text-transform:uppercase"></label>
+<label style="display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px">Word to reach<input value="{{b}}" onChange="{{setB}}" maxlength="6" autocapitalize="characters" style="height:54px;box-sizing:border-box;width:100%;border:3px solid #C3CFF5;border-radius:16px;padding:0 16px;font:800 28px 'Baloo 2',system-ui,sans-serif;letter-spacing:6px;color:#1D1B3A;text-transform:uppercase"></label>
+<div aria-live="polite" style="font-weight:700;font-size:16px;line-height:22px;color:{{checkColor}}">{{check}}</div>
+</div>
+</sc-if>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="2"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="{{s.style}}"><span style="font:700 20px/24px 'Baloo 2',system-ui,sans-serif">{{s.name}}</span><span style="font:500 15px/20px Figtree,system-ui,sans-serif">{{s.text}}</span></button></sc-for>
+</section>
+
+<section style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<h2 style="margin:0;font-size:17px;font-weight:700">Turn timer</h2>
+<div style="display:flex;gap:6px"><sc-for list="{{timers}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.name}}</button></sc-for></div>
+</section>
+
+<a href="Invite.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:62px;border-radius:22px;background:#2B50E8;box-shadow:0 6px 0 #17308F;color:#fff;text-decoration:none;font:700 23px 'Baloo 2',system-ui,sans-serif">Get the invite link</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={n:4,k:0,own:false,a:'WILD',b:'TAME',style:'Together',timer:'Off'};
+    this.pairs={3:[['CAT','DOG',3],['BIG','WEE',3],['CUP','TEA',4]],4:[['WILD','TAME',5],['FIRE','COOL',5],['MOON','STAR',6],['SHIP','DOCK',6]],5:[['SLEEP','DREAM',6],['RIVER','WATER',4],['HEART','BEATS',3],['STONE','BRICK',7]],6:[['BETTER','MASTER',3],['SINGER','DANCER',4],['HUNTER','WINNER',7],['POTTER','BANKER',5]]}; }
+  steps(a,b){ const D=window.RUNGLE_WORDS; if(!D) return undefined; const m=new Map([[a,0]]),q=[a]; for(const w of q){ if(w===b) return m.get(w); for(let i=0;i<4;i++) for(let c=65;c<91;c++){ const x=w.slice(0,i)+String.fromCharCode(c)+w.slice(i+1); if(D[x]&&!m.has(x)){ m.set(x,m.get(w)+1); q.push(x); } } } return null; }
+  renderVals(){
+    const s=this.state,n=s.n,P=this.pairs[n],p=P[s.k%P.length],size=n===6?44:n===5?50:56;
+    const tile=(dark)=>`width:${size}px;height:${size}px;border-radius:15px;text-align:center;font:800 ${Math.round(size*.6)}px/${size+4}px 'Baloo 2',system-ui,sans-serif;`+(dark?'background:#1D1B3A;color:#fff;':'background:#fff;color:#1D1B3A;box-shadow:0 5px 0 #A9BCF5,inset 0 0 0 2px #C3CFF5;');
+    const seg=on=>'height:48px;border:0;border-radius:16px;cursor:pointer;color:#1D1B3A;font:700 16px Figtree,system-ui,sans-serif;'+(on?'background:#fff;box-shadow:0 3px 0 #A9BCF5;':'background:none;');
+    const D=window.RUNGLE_WORDS||{}, A=s.a.toUpperCase(), B=s.b.toUpperCase();
+    let check='',ok=false;
+    if(A.length!==n||B.length!==n) check='Both words need '+n+' letters.';
+    else if(A===B) check='Pick two different words.';
+    else if(n===4&&!D[A]) check=A+" isn't in our word list.";
+    else if(n===4&&!D[B]) check=B+" isn't in our word list.";
+    else if(n===4){ const k=this.steps(A,B); if(k==null) check="There's no ladder between these. Try another pair."; else { ok=true; check='This works. Best route: '+k+' swaps.'; } }
+    else { ok=true; check='We check there is a ladder before you start.'; }
+    return {
+      lengths:[3,4,5,6].map(x=>({n:x,on:x===n,pick:()=>this.setState({n:x,k:0}),style:"height:60px;border:0;border-radius:20px;cursor:pointer;font:800 30px 'Baloo 2',system-ui,sans-serif;"+(x===n?'background:#2B50E8;color:#fff;box-shadow:0 5px 0 #17308F;':'background:#fff;color:#1D1B3A;box-shadow:0 5px 0 #A9BCF5;')})),
+      suggest:()=>this.setState({own:false}),own:()=>this.setState({own:true}),sugStyle:seg(!s.own),ownStyle:seg(s.own),isSuggest:!s.own,isOwn:s.own,
+      startTiles:[...p[0]].map(ch=>({ch,style:tile(false)})),endTiles:[...p[1]].map(ch=>({ch,style:tile(true)})),gap:'Best route: '+p[2]+' swaps',shuffle:()=>this.setState({k:s.k+1}),
+      a:s.a,b:s.b,setA:e=>this.setState({a:e.target.value.replace(/[^a-z]/gi,'')}),setB:e=>this.setState({b:e.target.value.replace(/[^a-z]/gi,'')}),check,checkColor:ok?'#12704A':'#B3261E',
+      styles:[['Together','One ladder, take turns'],['Race','Own ladders, first there wins']].map(([name,text])=>({name,text,on:s.style===name,pick:()=>this.setState({style:name}),style:'display:flex;flex-direction:column;gap:3px;text-align:left;min-height:88px;padding:14px;border:0;border-radius:20px;cursor:pointer;color:#1D1B3A;'+(s.style===name?'background:#FFCB2E;box-shadow:0 5px 0 #D79F00;':'background:#fff;box-shadow:0 5px 0 #A9BCF5;')})),
+      timers:['Off','30s','60s'].map(name=>({name,on:s.timer===name,pick:()=>this.setState({timer:name}),style:'min-width:58px;height:46px;border:0;border-radius:16px;cursor:pointer;font:700 16px Figtree,system-ui,sans-serif;'+(s.timer===name?'background:#1D1B3A;color:#fff;':'background:#fff;color:#1D1B3A;')}))
+    };
+  }
+}
+</script>
+</body>
+</html>

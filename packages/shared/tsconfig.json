@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "tsBuildInfoFile": "../../node_modules/.cache/tsc/shared.json", "lib": ["ES2023"], "types": ["node"] }, "include": ["src", "test"] }

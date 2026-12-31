@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game</title>
+<script src="./support.js"></script>
+<script src="./words4.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;background:#DDE6FF;color:#1D1B3A;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="display:flex;align-items:center;gap:8px;padding:14px 12px 8px">
+<a href="Main.dc.html" aria-label="Leave game" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1D1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1;display:flex;gap:8px;justify-content:center">
+<div style="{{meStyle}}"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#2B50E8"></rect><circle cx="17" cy="21" r="3.6" fill="#fff"></circle><circle cx="31" cy="21" r="3.6" fill="#fff"></circle><path d="M16 30c4 5 12 5 16 0" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"></path></svg><span>You</span></div>
+<sc-if value="{{hasOther}}" hint-placeholder-val="{{ true }}">
+<div style="{{herStyle}}"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#FF7A2F"></rect><circle cx="17" cy="21" r="3.6" fill="#1D1B3A"></circle><circle cx="31" cy="21" r="3.6" fill="#1D1B3A"></circle><path d="M17 31h14" stroke="#1D1B3A" stroke-width="3.4" stroke-linecap="round" fill="none"></path></svg><span>{{otherName}}</span></div>
+</sc-if>
+</div>
+<button onClick="{{toggleChat}}" aria-label="Send a reaction" style="width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;visibility:{{chatVis}}"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#1D1B3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"></path><path d="M9 10v.5M15 10v.5"></path></svg></button>
+</header>
+
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;z-index:3;top:66px;right:12px;background:#fff;border-radius:20px;box-shadow:0 6px 0 #A9BCF5;padding:8px;display:flex;flex-direction:column;gap:4px;width:170px">
+<sc-for list="{{phrases}}" as="p" hint-placeholder-count="4"><button onClick="{{p.send}}" style="height:44px;border:0;border-radius:14px;background:#EFF3FF;color:#1D1B3A;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer">{{p.text}}</button></sc-for>
+</div>
+</sc-if>
+
+<main style="position:relative;flex:1;min-height:0;margin:0 40px;display:flex;flex-direction:column;align-items:center">
+<div style="position:absolute;left:0;top:26px;bottom:-30px;width:11px;border-radius:6px;background:#8EA5EE"></div>
+<div style="position:absolute;right:0;top:26px;bottom:-30px;width:11px;border-radius:6px;background:#8EA5EE"></div>
+
+<div style="position:relative;width:100%;display:flex;justify-content:center;gap:5px;padding-top:4px">
+<div style="position:absolute;left:0;right:0;top:26px;height:11px;background:#8EA5EE"></div>
+<sc-for list="{{targetTiles}}" as="t" hint-placeholder-count="4"><div style="{{t.style}}">{{t.ch}}</div></sc-for>
+</div>
+
+<div style="flex:1;width:100%;min-height:34px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;overflow:hidden">
+<sc-for list="{{ghosts}}" as="g" hint-placeholder-count="1"><div style="width:100%;height:11px;background:#B9C8F7"></div></sc-for>
+<div style="font-weight:700;font-size:15px;background:#DDE6FF;padding:2px 10px;position:relative">{{toGo}}</div>
+</div>
+
+<div style="position:relative;width:100%;display:flex;justify-content:center;gap:6px;padding-bottom:16px">
+<div style="position:absolute;left:0;right:0;top:27px;height:11px;background:#8EA5EE"></div>
+<sc-for list="{{current}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" aria-label="{{t.label}}" style="{{t.style}}">{{t.ch}}</button></sc-for>
+</div>
+
+<div style="width:100%;max-height:{{histMax}};overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;padding-bottom:16px;flex-shrink:0">
+<sc-for list="{{history}}" as="h" hint-placeholder-count="2">
+<button onClick="{{h.open}}" aria-label="{{h.label}}" style="position:relative;flex-shrink:0;width:100%;height:46px;border:0;background:none;padding:0;cursor:pointer;display:flex;justify-content:center;gap:4px">
+<span style="position:absolute;left:0;right:0;top:17px;height:9px;background:#8EA5EE"></span>
+<sc-for list="{{h.tiles}}" as="t" hint-placeholder-count="4"><span style="{{t.style}}">{{t.ch}}</span></sc-for>
+</button>
+</sc-for>
+</div>
+</main>
+
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+<section style="position:relative;background:#fff;border-radius:28px 28px 0 0;padding:14px 12px 20px;display:flex;flex-direction:column;gap:12px">
+<div aria-live="polite" style="text-align:center;font-weight:700;font-size:16px;line-height:22px;color:{{msgColor}}">{{msg}}</div>
+<div style="display:flex;gap:8px">
+<sc-if value="{{canHint}}" hint-placeholder-val="{{ true }}"><button onClick="{{hint}}" style="width:86px;height:52px;border:0;border-radius:18px;background:#FFE28A;box-shadow:0 4px 0 #E3B62B;color:#1D1B3A;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer">Hint</button></sc-if>
+<button onClick="{{meaning}}" style="width:96px;height:52px;border:0;border-radius:18px;background:#D6F2E3;box-shadow:0 4px 0 #97D6B5;color:#1D1B3A;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer">Meaning</button>
+<button onClick="{{play}}" style="{{playStyle}}">{{playLabel}}</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:5px;justify-content:center"><sc-for list="{{r.keys}}" as="k" hint-placeholder-count="9"><button onClick="{{k.press}}" style="{{k.style}}">{{k.ch}}</button></sc-for></div></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
+<section style="position:relative;background:#FFCB2E;border-radius:28px 28px 0 0;padding:22px 20px 22px;display:flex;flex-direction:column;gap:14px">
+<div style="position:absolute;left:28px;top:-22px;width:34px;height:34px;border-radius:10px;background:#FF7A2F;box-shadow:0 4px 0 #1D1B3A;transform:rotate(-14deg)"></div>
+<div style="position:absolute;right:34px;top:-28px;width:40px;height:40px;border-radius:12px;background:#2B50E8;box-shadow:0 4px 0 #1D1B3A;transform:rotate(12deg)"></div>
+<h1 style="margin:0;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:36px;line-height:38px;letter-spacing:-0.5px">You made it to {{target}}!</h1>
+<p style="margin:0;font-size:18px;line-height:25px;font-weight:600">{{result}}</p>
+<div style="display:flex;gap:10px">
+<button onClick="{{again}}" style="flex:1;height:56px;border:0;border-radius:20px;background:#2B50E8;box-shadow:0 5px 0 #17308F;color:#fff;font:700 21px 'Baloo 2',system-ui,sans-serif;cursor:pointer">New words</button>
+<button style="flex:1;height:56px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 #D79F00;color:#1D1B3A;font:700 21px 'Baloo 2',system-ui,sans-serif;cursor:pointer">Share ladder</button>
+</div>
+<sc-if value="{{hasFriend}}" hint-placeholder-val="{{ true }}"><button onClick="{{addFriend}}" style="height:44px;border:0;background:none;color:#1D1B3A;font:700 17px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">{{friendLabel}}</button></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(29,27,58,.55)">
+<button onClick="{{close}}" aria-label="Close meaning" style="flex:1;border:0;background:none;cursor:pointer"></button>
+<section aria-label="Word meaning" style="background:#fff;border-radius:30px 30px 0 0;padding:26px 22px 24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:6px"><sc-for list="{{sheetTiles}}" as="t" hint-placeholder-count="4"><div style="width:58px;height:58px;border-radius:16px;background:#D6F2E3;box-shadow:0 5px 0 #97D6B5;font:800 36px/62px 'Baloo 2',system-ui,sans-serif;text-align:center">{{t.ch}}</div></sc-for></div>
+<sc-if value="{{sheetBase}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:17px;font-weight:700">A form of {{sheetBase}}</p></sc-if>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px"><sc-for list="{{senses}}" as="s" hint-placeholder-count="2"><li style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:700;font-size:15px;color:#12704A">{{s.pos}}</span><span style="font-size:19px;line-height:26px;font-weight:500">{{s.text}}</span></li></sc-for></ol>
+<button onClick="{{close}}" style="height:56px;border:0;border-radius:20px;background:#2B50E8;box-shadow:0 5px 0 #17308F;color:#fff;font:700 21px 'Baloo 2',system-ui,sans-serif;cursor:pointer">Back to the ladder</button>
+</section>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["Friend","Race","Bot","Solo"],"default":"Friend"},"demo":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const demo = props.demo;
+    let lad = [{w:'TOOL'},{w:'TOOT',by:'me',i:3},{w:'SOOT',by:'her',i:0}];
+    if (props.mode==='Solo'||props.mode==='Race') lad = lad.map(x => x.by ? {...x,by:'me'} : x);
+    if (demo==='win') lad = lad.concat([{w:'SHOT',by:'me',i:1},{w:'SHOE',by:'her',i:3}]);
+    this.pairs = [['COLD','WARM'],['FIRE','COOL'],['MOON','STAR'],['SHIP','DOCK'],['WILD','TAME'],['TOOL','SHOE']];
+    this.state = {lad, target:'SHOE', sel:1, ch:null, err:'', turn:'me', sheet: demo==='meaning'?'SOOT':null, chat:false, said:'', n:0, added:false, hints:0};
+  }
+  componentWillUnmount(){ clearTimeout(this.t); }
+  dict(){ return window.RUNGLE_WORDS || {TOOL:['',['noun','a thing used to do a job']],TOOT:['',['noun','a blast of a horn']],SOOT:['',['noun','black powder left by smoke']],SHOT:['',['noun','the act of firing']],SHOE:['',['noun','footwear shaped to fit the foot']]}; }
+  near(w){ const D=this.dict(), o=[]; for(let i=0;i<w.length;i++) for(let c=65;c<91;c++){ const x=w.slice(0,i)+String.fromCharCode(c)+w.slice(i+1); if(x!==w && D[x]) o.push(x); } return o; }
+  dist(t){ if(this.dt===t && this.dd.size>1) return this.dd; const m=new Map([[t,0]]), q=[t]; for(const w of q) for(const n of this.near(w)) if(!m.has(n)){ m.set(n,m.get(w)+1); q.push(n); } this.dt=t; this.dd=m; return m; }
+  best(lad,t){ const cur=lad[lad.length-1].w, used=new Set(lad.map(x=>x.w)), d=this.dist(t); return this.near(cur).filter(x=>!used.has(x)&&d.has(x)).sort((a,b)=>d.get(a)-d.get(b))[0]; }
+  diff(a,b){ for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return i; return 0; }
+  mode(){ return this.props.mode || 'Friend'; }
+  put(w,by){
+    const s=this.state, cur=s.lad[s.lad.length-1].w, lad=s.lad.concat({w,by,i:this.diff(cur,w)});
+    const done=w===s.target, next=(this.mode()==='Solo'||this.mode()==='Race'||by==='her')?'me':'her';
+    this.setState({lad,ch:null,sel:null,err:'',said:'',turn:next});
+    if(!done && next==='her') this.t=setTimeout(()=>{ const m=this.best(this.state.lad,this.state.target); if(m) this.put(m,'her'); },1300);
+  }
+  renderVals(){
+    const s=this.state, D=this.dict(), mode=this.mode(), cur=s.lad[s.lad.length-1], won=cur.w===s.target, mine=s.turn==='me';
+    const other=mode==='Bot'?'Pip':'Meera';
+    const d=this.dist(s.target).get(cur.w);
+    const draft=s.sel!=null&&s.ch? cur.w.slice(0,s.sel)+s.ch+cur.w.slice(s.sel+1):null;
+    const paint=(by)=>by==='me'?'background:#2B50E8;color:#fff;':by==='her'?'background:#FF7A2F;color:#1D1B3A;':'background:#fff;color:#1D1B3A;';
+    const F="font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;text-align:center;";
+    const base=F+'position:relative;box-sizing:border-box;padding:0;border:0;width:62px;height:62px;border-radius:17px;font-size:39px;line-height:66px;cursor:pointer;';
+    const current=[...cur.w].map((c,i)=>{ const on=s.sel===i&&!won, show=on&&s.ch?s.ch:c;
+      return {ch:show,label:'Change letter '+(i+1)+', '+c,pick:()=>{ if(!won&&mine) this.setState({sel:i,ch:null,err:''}); },
+      style:base+(on?'background:#FFCB2E;color:#1D1B3A;box-shadow:0 10px 0 #C98F00;transform:translateY(-6px);':paint(cur.i===i?cur.by:null)+'box-shadow:0 6px 0 #8EA5EE;')}; });
+    const small=F+'position:relative;width:38px;height:38px;border-radius:11px;font-size:24px;line-height:41px;box-shadow:0 4px 0 #8EA5EE;';
+    const history=s.lad.slice(0,-1).reverse().map(h=>({label:'Meaning of '+h.w,open:()=>this.setState({sheet:h.w}),tiles:[...h.w].map((c,i)=>({ch:c,style:small+paint(h.i===i?h.by:null)}))}));
+    const pill=(on,c)=>'display:flex;align-items:center;gap:7px;height:44px;padding:0 13px 0 5px;border-radius:17px;font-weight:700;font-size:16px;'+(on?'background:#fff;box-shadow:0 4px 0 '+c+';':'');
+    let msg=s.err||(mine?(s.sel==null?(mode==='Solo'?'':mode==='Race'?'Go! ':'Your turn. ')+'Tap the letter you want to change.':draft?'Ready? Place it on the ladder.':'Now pick the new letter.'):other+' is thinking');
+    if(s.said&&!s.err&&!draft) msg='You said: '+s.said;
+    const ready=!!draft&&mine;
+    const sheet=s.sheet?D[s.sheet]:null;
+    const moves=s.lad.length-1, short=this.dist(s.target).get(s.lad[0].w);
+    return {
+      meStyle:pill(mine&&!won,'#2B50E8'), herStyle:pill(!mine&&!won,'#FF7A2F'), hasOther:mode!=='Solo', canHint:mode!=='Race', histMax:won?'236px':'174px', otherName:mode==='Race'?other+', 3 to go':other,
+      chatVis:mode==='Friend'||mode==='Race'?'visible':'hidden', chatOpen:s.chat, toggleChat:()=>this.setState({chat:!s.chat}),
+      phrases:['Nice one!','Hmm, tricky','Oops, sorry','Good game'].map(text=>({text,send:()=>this.setState({chat:false,said:text})})),
+      targetTiles:[...s.target].map(ch=>({ch,style:F+'position:relative;width:54px;height:54px;border-radius:15px;font-size:33px;line-height:58px;background:'+(won?'#FFCB2E':'#1D1B3A')+';color:'+(won?'#1D1B3A':'#fff')+';'})),
+      ghosts:won?[]:Array.from({length:Math.min(2,Math.max(0,(d||1)-1))},(_,i)=>i),
+      toGo:won?'Ladder complete':d==null?'Keep climbing':d===1?'1 swap away':'Best route: '+d+' swaps',
+      current, history, playing:!won, won, target:s.target, msg, msgColor:s.err?'#B3261E':'#1D1B3A',
+      hint:()=>{ if(!mine) return; const b=this.best(s.lad,s.target); if(!b) return; const i=this.diff(cur.w,b); const second=s.sel===i&&s.hinted===cur.w; this.setState({sel:i,ch:second?b[i]:null,hinted:cur.w,hints:s.hints+1,err:''}); },
+      meaning:()=>this.setState({sheet:draft&&D[draft]?draft:cur.w}), close:()=>this.setState({sheet:null}),
+      play:()=>{ if(!ready) return; if(draft===cur.w) return this.setState({err:'That is the same word.',ch:null}); if(s.lad.some(x=>x.w===draft)) return this.setState({err:draft+' is already on the ladder.',ch:null}); if(!D[draft]) return this.setState({err:draft+" isn't in our word list.",ch:null}); this.put(draft,'me'); },
+      playLabel:draft?'Place '+draft:'Place word',
+      playStyle:"flex:1;height:52px;border:0;border-radius:18px;cursor:pointer;font:700 20px 'Baloo 2',system-ui,sans-serif;"+(ready?'background:#2B50E8;color:#fff;box-shadow:0 4px 0 #17308F;':'background:#E4E7F2;color:#5B5F7D;'),
+      rows:['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(r=>({keys:[...r].map(ch=>({ch,press:()=>{ if(!mine||won) return; s.sel==null?this.setState({err:'Tap a letter in the word first.'}):this.setState({ch,err:''}); },style:'width:32px;height:46px;padding:0;border:0;border-radius:11px;cursor:pointer;font:700 20px Figtree,system-ui,sans-serif;color:#1D1B3A;'+(s.ch===ch?'background:#FFCB2E;box-shadow:0 3px 0 #C98F00;':'background:#EFF3FF;box-shadow:0 3px 0 #C3CFF5;')}))})),
+      result:moves+' swaps'+(short?(moves===short?'. You matched the best route.':'. The best route takes '+short+'.'):'.'),
+      again:()=>{ const p=this.pairs[s.n%this.pairs.length]; clearTimeout(this.t); this.setState({lad:[{w:p[0]}],target:p[1],n:s.n+1,sel:null,ch:null,err:'',said:'',turn:'me',added:false}); },
+      hasFriend:mode==='Friend', addFriend:()=>this.setState({added:true}), friendLabel:s.added?'Friend request sent':'Add Meera as a friend',
+      sheet:!!sheet, sheetTiles:[...(s.sheet||'')].map(ch=>({ch})), sheetBase:sheet?sheet[0]:'',
+      senses:sheet?sheet.slice(1).map(x=>({pos:({noun:'Noun',verb:'Verb',adj:'Adjective',adv:'Adverb'})[x[0]],text:x[1][0].toUpperCase()+x[1].slice(1)})):[]
+    };
+  }
+}
+</script>
+</body>
+</html>

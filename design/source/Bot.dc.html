@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose a bot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#D6F2E3;color:#1D1B3A;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;padding:14px 20px 26px;gap:22px;overflow:hidden">
+<header style="display:flex;align-items:center;gap:4px;margin-left:-10px">
+<a href="Main.dc.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1D1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin:0;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:44px">Pick your bot</h1>
+</header>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{bots}}" as="b" hint-placeholder-count="3">
+<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">
+<svg viewBox="0 0 60 66" width="78" height="86" aria-hidden="true" style="flex-shrink:0"><path d="M30 14V6" stroke="#1D1B3A" stroke-width="4" stroke-linecap="round"></path><circle cx="30" cy="5" r="4.5" fill="#1D1B3A"></circle><rect x="5" y="14" width="50" height="48" rx="15" fill="{{b.c}}"></rect><rect x="12" y="23" width="36" height="20" rx="10" fill="#1D1B3A"></rect><circle cx="22" cy="33" r="{{b.eye}}" fill="#fff"></circle><circle cx="38" cy="33" r="{{b.eye}}" fill="#fff"></circle><path d="{{b.mouth}}" stroke="#1D1B3A" stroke-width="3.4" stroke-linecap="round" fill="none"></path></svg>
+<span style="display:flex;flex-direction:column;gap:3px;text-align:left"><span style="font:800 25px/28px 'Baloo 2',system-ui,sans-serif">{{b.name}}</span><span style="font:500 16px/22px Figtree,system-ui,sans-serif">{{b.text}}</span></span>
+</button>
+</sc-for>
+</div>
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:17px;font-weight:700">Letters in each word</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><sc-for list="{{lengths}}" as="l" hint-placeholder-count="4"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.n}}</button></sc-for></div>
+</section>
+<a href="BotGame.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:62px;border-radius:22px;background:#2B50E8;box-shadow:0 6px 0 #17308F;color:#fff;text-decoration:none;font:700 23px 'Baloo 2',system-ui,sans-serif">{{cta}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={i:0,n:4}; }
+  renderVals(){ const s=this.state, B=[['Pip','Easy. Wanders about, sometimes goes the wrong way.','#8FD3FF',4.6,'M24 52c3 4 9 4 12 0'],['Dot','Medium. Usually finds a good step.','#FFCB2E',3.8,'M23 53h14'],['Max','Hard. Always takes the shortest way.','#FF7A2F',2.8,'M23 54l14-4']];
+    return { cta:'Play with '+B[s.i][0], bots:B.map((b,i)=>({name:b[0],text:b[1],c:b[2],eye:b[3],mouth:b[4],on:i===s.i,pick:()=>this.setState({i}),style:'display:flex;align-items:center;gap:16px;padding:14px 16px;min-height:118px;border:0;border-radius:26px;cursor:pointer;color:#1D1B3A;background:#fff;box-shadow:'+(i===s.i?'0 6px 0 #1D1B3A,inset 0 0 0 4px #1D1B3A':'0 6px 0 #97D6B5')+';'})),
+      lengths:[3,4,5,6].map(x=>({n:x,on:x===s.n,pick:()=>this.setState({n:x}),style:"height:60px;border:0;border-radius:20px;cursor:pointer;font:800 30px 'Baloo 2',system-ui,sans-serif;"+(x===s.n?'background:#1D1B3A;color:#fff;box-shadow:0 5px 0 #97D6B5;':'background:#fff;color:#1D1B3A;box-shadow:0 5px 0 #97D6B5;')})) }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.header { display: flex; align-items: center; gap: 4px; margin-left: -10px; }
+.header h1 { font: 800 28px/44px var(--title); }
+.back { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.lengths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.lengths button { height: 60px; border-radius: 20px; font: 800 30px/64px var(--title); background: #fff; box-shadow: 0 5px 0 var(--edge, var(--sky-edge)); }
+.lengths button[aria-pressed='true'] { background: var(--me); color: #fff; box-shadow: 0 5px 0 var(--me-edge); }
+.inkOn button[aria-pressed='true'] { background: var(--ink); box-shadow: 0 5px 0 var(--edge); }
+.compact button { height: 46px; border-radius: 16px; font-size: 24px; line-height: 50px; }
+
+.nav { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 20px max(18px, env(safe-area-inset-bottom)); font-weight: 700; font-size: 15px; }
+.nav a { min-width: 88px; height: 48px; display: flex; align-items: center; justify-content: center; position: relative; }
+.nav a[aria-current='page'] { color: var(--me); }
+
+.sheet { border: 0; padding: 26px 22px max(24px, env(safe-area-inset-bottom)); width: 100%; max-width: 430px; max-height: 88dvh; margin: auto auto 0; background: #fff; color: var(--ink); border-radius: 30px 30px 0 0; }
+.sheet[open] { display: flex; flex-direction: column; gap: 18px; animation: rise 200ms ease-out; }
+.sheet::backdrop { background: rgb(29 27 58 / .55); }
+.sheet h2 { font: 800 28px/1.05 var(--title); }
+.sheet p { font-size: 18px; line-height: 25px; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+
+.notice { min-height: 100dvh; display: flex; flex-direction: column; padding: 14px 20px 26px; gap: 14px; background: var(--sky); }
+.notice h1 { font: 800 38px/1.05 var(--title); letter-spacing: -.6px; margin-top: 10px; text-wrap: balance; }
+.notice p { font-size: 18px; line-height: 25px; font-weight: 600; }
+.noticeArt { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 150px; }
+.bob { animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-12px); } }

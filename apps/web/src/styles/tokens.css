@@ -1,0 +1,18 @@
+:root {
+  --ink: #1d1b3a;
+  --sun: #ffcb2e; --sun-edge: #d79f00; --sun-edge-chosen: #c98f00;
+  --me: #2b50e8; --me-edge: #17308f;
+  --them: #ff7a2f; --them-edge: #c4500f;
+  --sky: #dde6ff; --sky-edge: #a9bcf5;
+  --rail: #8ea5ee; --rail-faint: #b9c8f7;
+  --key: #eff3ff; --key-edge: #c3cff5;
+  --mint: #d6f2e3; --mint-edge: #97d6b5;
+  --butter: #ffe28a; --butter-edge: #e3b62b; --butter-soft: #fff0c2;
+  --peach: #ffe2d0; --peach-edge: #f2b48f;
+  --blush: #f7a6c4;
+  --good: #12704a; --bad: #b3261e;
+  --off: #e4e7f2; --off-text: #5b5f7d;
+
+  --title: 'Baloo 2', system-ui, sans-serif;
+  --text: Figtree, system-ui, sans-serif;
+}

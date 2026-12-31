@@ -1,0 +1,14 @@
+{
+  "name": "@rungle/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/protocol.ts", "./reactions": "./src/reactions.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick a name</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFCB2E;color:#1D1B3A;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:44px 20px 34px">
+<svg viewBox="0 0 48 48" width="168" height="168" role="img" aria-label="Your chosen face" style="transform:rotate(-5deg)"><rect x="3" y="6" width="42" height="42" rx="13" fill="#1D1B3A"></rect><rect x="3" y="2" width="42" height="42" rx="13" fill="{{big.bg}}"></rect><circle cx="17" cy="20" r="3.4" fill="{{big.fg}}"></circle><circle cx="31" cy="20" r="3.4" fill="{{big.fg}}"></circle><path d="{{big.mouth}}" stroke="{{big.fg}}" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg>
+<h1 style="margin:0;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:36px;line-height:38px;letter-spacing:-0.5px;text-align:center">Who's climbing?</h1>
+</div>
+<div style="flex:1;background:#fff;border-radius:32px 32px 0 0;padding:26px 20px 24px;display:flex;flex-direction:column;gap:22px">
+<label style="display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:17px">Your name in the game
+<input value="{{name}}" onChange="{{setName}}" maxlength="14" autocomplete="nickname" placeholder="Type a name" style="height:60px;width:100%;box-sizing:border-box;border:3px solid #C3CFF5;border-radius:18px;padding:0 18px;font:700 24px 'Baloo 2',system-ui,sans-serif;color:#1D1B3A"></label>
+<div role="group" aria-label="Choose a face" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="8"><button onClick="{{f.pick}}" aria-label="{{f.label}}" aria-pressed="{{f.on}}" style="{{f.style}}"><svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="{{f.bg}}"></rect><circle cx="17" cy="20" r="3.4" fill="{{f.fg}}"></circle><circle cx="31" cy="20" r="3.4" fill="{{f.fg}}"></circle><path d="{{f.mouth}}" stroke="{{f.fg}}" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg></button></sc-for>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:14px">
+<a href="Main.dc.html" style="display:flex;align-items:center;justify-content:center;height:62px;border-radius:22px;background:#2B50E8;box-shadow:0 6px 0 #17308F;color:#fff;text-decoration:none;font:700 23px 'Baloo 2',system-ui,sans-serif">Start playing</a>
+<button style="height:54px;border:3px solid #1D1B3A;border-radius:20px;background:#fff;color:#1D1B3A;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer">Sign in with Google</button>
+<p style="margin:0;text-align:center;font-size:15px;line-height:21px;font-weight:500">Sign in only if you want to keep your friends when you change phones.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={i:0,name:'Aarav'}; }
+  renderVals(){
+    const F=[['#2B50E8','#fff','M16 29c4 5 12 5 16 0','Blue, smiling'],['#FF7A2F','#1D1B3A','M17 30h14','Orange, calm'],['#1D8F5F','#fff','M16 31c4-5 12-5 16 0','Green, worried'],['#F7A6C4','#1D1B3A','M20 29a4 4 0 1 0 8 0a4 4 0 1 0-8 0','Pink, surprised'],['#7B3FE4','#fff','M16 29l5 3 5-3 5 3','Purple, wobbly'],['#8FD3FF','#1D1B3A','M16 28c4 7 12 7 16 0z','Sky, laughing'],['#1D1B3A','#FFCB2E','M18 31l12-4','Navy, smirking'],['#C6E35B','#1D1B3A','M16 29c2 3 6 3 8 0c2 3 6 3 8 0','Lime, cat smile']];
+    const s=this.state,o=F[s.i];
+    return {name:s.name,setName:e=>this.setState({name:e.target.value}),big:{bg:o[0],fg:o[1],mouth:o[2]},
+      faces:F.map((f,i)=>({bg:f[0],fg:f[1],mouth:f[2],label:f[3],on:i===s.i,pick:()=>this.setState({i}),style:'height:76px;border:0;padding:0;border-radius:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:'+(i===s.i?'#FFE28A':'#fff')+';box-shadow:'+(i===s.i?'inset 0 0 0 3px #1D1B3A':'none')+';'}))};
+  }
+}
+</script>
+</body>
+</html>
