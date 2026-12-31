@@ -20,10 +20,13 @@
     "build": "npm run build:web && npm run build:server",
     "build:web": "npm run build -w @rungle/web",
     "build:server": "npm run build -w @rungle/server",
-    "start:server": "node apps/server/dist/index.js"
+    "start:server": "node apps/server/dist/index.js",
+    "start:neon": "node --env-file=.env.local apps/server/dist/index.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
     "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
     "concurrently": "^10.1.0",

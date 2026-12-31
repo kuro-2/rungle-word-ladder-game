@@ -8,3 +8,4 @@ test-results
 playwright-report
 *.log
 .claude/settings.local.json
+.neon

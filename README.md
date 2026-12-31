@@ -27,5 +27,7 @@ With `DATABASE_URL` empty, the server uses a small built-in database in `.data/`
 | `npm run dict` | Rebuilds the word lists |
 | `npm run db:generate` | Makes a migration after changing `apps/server/src/db/schema.ts` |
 | `npm run build` | Builds both apps |
+| `npm run start:neon` | Runs the built server against the **live** Neon database, using `.env.local`. Needs `npm run build` first |
+| `neon deploy` | Applies `neon.ts` (database size limits) and refreshes `.env.local` |
 
 Going live: `docs/ARCHITECTURE.md`, section 12.

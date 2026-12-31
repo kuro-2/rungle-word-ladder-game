@@ -10,7 +10,7 @@ export default defineConfig({
   workers: 3,
   use: { baseURL: `http://localhost:${WEB}`, viewport: { width: 390, height: 844 }, trace: 'retain-on-failure' },
   webServer: [
-    { command: 'npx tsx src/index.ts', cwd: 'apps/server', url: `http://localhost:${SERVER}/healthz`, env: { SERVER_PORT: String(SERVER), LOCAL_DATA: 'memory', DATABASE_URL: '', LOG_LEVEL: 'warn' }, timeout: 120_000 },
+    { command: 'npx tsx src/index.ts', cwd: 'apps/server', url: `http://localhost:${SERVER}/healthz`, env: { SERVER_PORT: String(SERVER), LOCAL_DATA: 'memory', DATABASE_URL: process.env.E2E_DATABASE_URL ?? '', LOG_LEVEL: 'warn' }, timeout: 120_000 },
     { command: `npx vite build --outDir ${out} --emptyOutDir && npx vite preview --outDir ${out} --port ${WEB}`, cwd: 'apps/web', url: `http://localhost:${WEB}`, env: { VITE_SERVER_URL: `http://localhost:${SERVER}` }, timeout: 180_000 },
   ],
 });
