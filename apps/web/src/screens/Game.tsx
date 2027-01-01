@@ -1,6 +1,7 @@
 import { canGoBack, currentWord, plural, swapLetter, type BotId } from '@rungle/shared';
 import { SoundButton } from '../components/Switches';
 import { fx } from '../game/fx';
+import { useMusic } from '../game/music';
 import { usePrefs } from '../game/prefs';
 import { teaseBot, teaseSlow, teaseWrong } from '../game/teases';
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
@@ -147,6 +148,7 @@ export function GameScreen({ view, actions, dict, myFace, chat, bot, resultLinks
     if (finished !== was.finished) { if (finished) fx(lost ? 'lose' : 'win'); }
     else if (count !== was.count) fx(count < was.count ? 'undo' : by === me ? 'place' : 'theirs');
   }, [view.id, count, finished, by, me, lost]);
+  useMusic(!finished, view.turn === me && seconds !== null && seconds > 0 && seconds <= 10);
   const hurry = view.turn === me && seconds !== null && seconds > 0 && seconds <= 5 ? seconds : null;
   useEffect(() => { if (hurry !== null) fx('tick'); }, [hurry]);
   const saidByThem = view.said && view.said.slot !== me ? view.said : null;

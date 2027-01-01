@@ -146,6 +146,7 @@ Bots use everyday words only and wait 1 to 2 seconds before a move. If no everyd
 - **Chat:** friends can write to each other any time, from the Friends screen or in a game. People who are not friends can write only while they share a game. Up to 300 letters, 8 messages in 10 seconds, kept for 30 days. A block ends it at once.
 - **Quick lines:** the four reactions plus teasing ones such as "Too slow!". At most one every 2 seconds.
 - **Teasing lines:** the game jokes after a wrong word or a long think, and bots comment on their moves. Always about the climb, never about the person. Can be switched off.
+- **Music:** silly circus music (tuba, kazoo, whistle, quacks) while a game is being played, in every mode. The game writes it as it goes, so it does not loop and works offline. It speeds up in the last 10 seconds of your turn and stops when the game ends or the app is hidden. It has its own switch on the Me screen. The sound button in a game silences music and sounds together.
 - **Sounds and vibration:** tap, place, the other player's move, wrong word, hint, go back, message, last 5 seconds, win and lose. Each has a switch on the Me screen, and sound has a button in the game. iPhones do not let websites vibrate.
 
 ## 5. Screens

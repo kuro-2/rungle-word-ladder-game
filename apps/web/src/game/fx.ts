@@ -1,3 +1,4 @@
+import { running } from './audio';
 import { usePrefs } from './prefs';
 
 /** Short sounds made on the spot, so there is nothing to download, with a matching buzz. */
@@ -17,23 +18,13 @@ const FX: Record<string, { notes: Note[]; buzz?: number | number[] }> = {
 export type Fx = 'tap' | 'place' | 'theirs' | 'bad' | 'hint' | 'undo' | 'win' | 'lose' | 'message' | 'tick';
 
 export const canBuzz = typeof navigator !== 'undefined' && 'vibrate' in navigator;
-let audio: AudioContext | null = null;
-
-/** Phones only allow sound after a touch, so the first one wakes it up. */
-function wake(): void {
-  if (!usePrefs.getState().sound) return;
-  try {
-    audio ??= new AudioContext();
-    if (audio.state !== 'running') void audio.resume().catch(() => {});
-  } catch { /* no sound on this device */ }
-}
-for (const event of ['pointerdown', 'keydown']) window.addEventListener(event, wake, { capture: true, passive: true });
 
 export function fx(name: Fx): void {
   const { sound, haptics } = usePrefs.getState();
   const { notes, buzz } = FX[name]!;
   if (haptics && buzz && canBuzz && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(buzz);
-  if (!sound || audio?.state !== 'running' || document.hidden) return;
+  const audio = sound ? running() : null;
+  if (!audio) return;
   for (const [hz, at, long, type = 'sine', loud = 1, slideTo] of notes) {
     const from = audio.currentTime + at, tone = audio.createOscillator(), level = audio.createGain();
     tone.type = type;

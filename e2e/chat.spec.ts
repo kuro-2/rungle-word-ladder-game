@@ -97,6 +97,7 @@ test('sounds and buzzes follow the game and can be switched off', async ({ brows
   await shot(p, 'solo-tease');
   await p.goto('/me');
   await p.getByRole('switch', { name: 'Sounds' }).click();
+  await p.getByRole('switch', { name: 'Music' }).click();
   await p.getByRole('switch', { name: 'Vibration' }).click();
   await p.getByRole('switch', { name: 'Teasing lines' }).click();
   await shot(p, 'me');
