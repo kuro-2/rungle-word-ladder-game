@@ -1,4 +1,5 @@
 import { applyMove, bestRoute, legalMoves, status } from '../engine/engine';
+import { UNSAID } from '../words/unsaid';
 import type { Ladder, PlayerSlot, WordSet } from '../engine/types';
 
 export type BotId = 'pip' | 'dot' | 'max';
@@ -24,7 +25,8 @@ export function botMove(
   if (best && random() < BOTS[bot].bestStep) return best;
 
   const common = legalMoves(ladder, everyday);
-  let options = common.length ? common : legalMoves(ladder, all);
+  const any = common.length ? common : legalMoves(ladder, all), polite = any.filter((w) => !UNSAID.has(w));
+  let options = polite.length ? polite : any;
   // Pip never leaves the ladder with no way on.
   if (bot === 'pip')
     options = options.filter((w) => {

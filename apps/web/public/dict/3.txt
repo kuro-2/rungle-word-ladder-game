@@ -74,7 +74,7 @@ ASK	3		verb:make a request or demand for something to somebody	verb:direct or pu
 ASP	1		noun:of southern Europe	noun:cobra used by the Pharaohs as a symbol of their power over life and death
 ASS	1		noun:the fleshy part of the human body that you sit on	noun:a pompous fool	noun:hardy and sure-footed animal smaller and with longer ears than the horse
 ATE	2		noun:goddess of criminal rashness and its punishment
-ATM	1		noun:a unit of pressure: the pressure that will support a column of mercury 760 mm high at sea level and 0 degrees centigrade	noun:a means of digital communications that is capable of very high speeds	noun:an unattended machine that dispenses money when a personal coded card is used
+ATM	1		noun:a unit of pressure: the pressure that will support a column of mercury 760 mm high at sea level and 0 degrees centigrade	noun:a means of digital communications that is capable of very high speeds	noun:a machine that gives out cash from your bank account
 ATS	1	AT	noun:a highly unstable radioactive element	noun:100 at equal 1 kip in Laos
 ATT	1	
 AUA	1	
@@ -118,6 +118,7 @@ BES	1	BE	verb:have the quality of being	verb:be identical to	verb:occupy a certa
 BET	3		verb:maintain with or as if with a bet	noun:the money risked on a gamble	noun:the act of gambling
 BEY	1		noun:a title of respect for a man in Turkey or Egypt	noun:the governor of a district or province in the Ottoman Empire
 BEZ	1	
+BFF	1		noun:best friend forever
 BIB	1		noun:top part of an apron	verb:drink moderately but regularly	noun:a napkin tied under the chin of a child while eating
 BID	3		verb:propose a payment	verb:invoke upon	verb:ask for or request earnestly
 BIG	3		adj:above average in size or number or quantity or magnitude or extent	adj:significant	adj:very intense
@@ -145,10 +146,12 @@ BOY	3		noun:a youthful male person	noun:a friendly informal reference to a grown
 BPI	1		noun:a measure of how densely information is packed on a storage medium
 BPM	1		noun:the pace of music measured by the number of beats occurring in 60 seconds
 BPS	1		noun:the rate at which data is transferred
-BRA	1	
+BRA	1		noun:an undergarment worn by women to support their breasts
+BRB	1		other:be right back
 BRO	3		noun:an informal word for a brother or friend
 BRR	1	
 BRU	1	
+BTW	1		other:by the way
 BUB	1	
 BUD	3		noun:a partially opened flower	verb:develop buds	noun:a swelling on a plant stem consisting of overlapping immature leaves or petals
 BUG	3		noun:general term for any insect or similar creeping or crawling invertebrate	verb:annoy persistently	noun:a fault or defect in a computer program, system, or machine
@@ -166,7 +169,7 @@ CAD	2		noun:someone who is morally reprehensible	noun:software used in art and a
 CAG	1	
 CAM	2		noun:a river in east central England that flows past Cambridge to join the Ouse River	noun:a rotating disk shaped to convert circular into linear motion
 CAN	3		noun:airtight sealed metal container for food or drink or paint etc.	verb:preserve in a can or tin	verb:terminate the employment of
-CAP	3		noun:a tight-fitting headdress	verb:lie at the top of	noun:a top
+CAP	3		noun:a tight-fitting headdress	verb:lie at the top of	noun:a lie, as in "no cap"
 CAR	3		noun:a motor vehicle with four wheels	noun:a wheeled vehicle adapted to the rails of railroad	noun:the compartment that is suspended from an airship and that carries personnel and the cargo and the power plant
 CAT	3		noun:feline mammal usually having thick soft fur and no ability to roar: domestic cats	verb:beat with a cat-o'-nine-tails	noun:an informal term for a youth or man
 CAW	1		verb:utter a cry, characteristic of crows, rooks, or ravens	noun:the sound made by corvine birds
@@ -175,6 +178,7 @@ CAZ	1
 CCC	1		adj:being one hundred more than two hundred
 CEE	1	
 CEL	1	
+CEO	1		noun:the corporate executive responsible for the operations of the firm	noun:the person in charge of a company
 CEP	1	
 CGS	1		noun:system of measurement based on centimeters and grams and seconds
 CHA	1	
@@ -208,7 +212,7 @@ CUB	2		noun:an awkward and inexperienced youth	verb:give birth to cubs	noun:a ma
 CUD	1		noun:food of a ruminant regurgitated to be chewed again	noun:a wad of something chewable as tobacco
 CUE	3		noun:an actor's line that immediately precedes and serves as a reminder for some action or speech	verb:assist by suggesting the next words of something forgotten or imperfectly learned	noun:evidence that helps to solve a problem
 CUL	1		noun:a passage with access only at one end
-CUM	1	
+CUM	1		noun:the thick white fluid containing spermatozoa that is ejaculated by the male genital tract
 CUP	3		noun:a small open container usually used for drinking	noun:the quantity a cup will hold	verb:form into the shape of a cup
 CUR	1		noun:an inferior dog or one of mixed breed	noun:a cowardly and despicable person
 CUT	3		verb:separate with or as if with an instrument	verb:cut down on	adj:separated into parts or laid open or penetrated with a sharp edge or instrument
@@ -254,9 +258,11 @@ DIP	3		verb:immerse briefly into a liquid so as to wet, coat, or saturate	verb:d
 DIS	2		noun:god of the underworld
 DIT	1		noun:the shorter of the two telegraphic signals used in Morse code
 DIV	1	
+DIY	1		noun:making or mending things yourself
 DKG	1		noun:10 grams
 DKL	1		noun:a metric unit of volume or capacity equal to 10 liters
 DKM	1		noun:a metric unit of length equal to ten meters
+DNA	1		noun:a long linear polymer found in the nucleus of a cell and formed from nucleotides and shaped like a double helix	noun:the stuff in cells that carries genes
 DOB	1	
 DOC	3		noun:a licensed medical practitioner	noun:the United States federal department that promotes and administers domestic and foreign trade
 DOD	2		noun:the federal department responsible for safeguarding national security of the United States
@@ -302,7 +308,7 @@ EDS	1		noun:a rapid automatic system to detect plastic explosives in passengers'
 EEK	1	
 EEL	2		noun:the fatty flesh of eel	noun:voracious snakelike marine or freshwater fishes with smooth slimy usually scaleless skin and having a continuous vertical fin but no ventral fins
 EEN	1	
-EFF	1	
+EFF	1		verb:have sexual intercourse with
 EFS	1	
 EFT	1		noun:a newt in its terrestrial stage of development
 EGG	3		noun:animal reproductive body consisting of an ovum or embryo together with nutritive and protective envelopes	noun:oval reproductive body of a fowl used as food	verb:throw eggs at
@@ -352,9 +358,12 @@ FAA	1		noun:an agency in the Department of Transportation that is responsible fo
 FAB	1		adj:extremely pleasing
 FAD	1		noun:an interest followed with exaggerated zeal
 FAE	1		noun:a device consisting of a container of fuel and two explosive charges
+FAG	1		verb:act as a servant for older boys, in British public schools	noun:finely ground tobacco wrapped in paper	verb:work hard
 FAH	1	
+FAM	1		noun:close friends, treated like family
 FAN	3		noun:a device for creating a current of air by movement of a surface or surfaces	verb:strike out ,	noun:an enthusiastic devotee of sports
 FAP	1	
+FAQ	1		noun:a list of questions that are frequently asked along with their answers	noun:questions people often ask, with answers
 FAR	3		adv:to a considerable degree	adv:at or to or from a great distance in space	adv:at or to a certain point or degree
 FAS	1	FA	noun:the syllable naming the fourth note of the diatonic scale in solmization
 FAT	3		adj:having an abundance of flesh	noun:a soft greasy substance occurring in organic tissue and consisting of a mixture of lipids	adj:having a relatively large diameter
@@ -402,9 +411,11 @@ FRY	3		verb:be excessively hot	verb:cook on a hot surface using fat	noun:English
 FUB	1	
 FUD	1	
 FUG	1		noun:an airless smoky smelly atmosphere
+FUK	1	
 FUM	1	
 FUN	3		noun:activities that are enjoyable or amusing	noun:verbal wit or mockery	noun:violent and excited activity
 FUR	3		noun:the dressed hairy coat of a mammal	noun:dense coat of fine silky hairs on mammals	noun:a garment made of animal pelts or synthetic fur
+FYI	1		other:for your information
 GAB	1		noun:light informal conversation for social occasions	verb:talk profusely
 GAD	1		noun:an anxiety disorder characterized by chronic free-floating anxiety and such symptoms as tension or sweating or trembling or lightheadedness or irritability etc that has lasted for more than six months	verb:wander aimlessly in search of pleasure	noun:a sharp prod fixed to a rider's heel and used to urge a horse onward
 GAE	1	
@@ -433,7 +444,7 @@ GHI	1
 GIB	1		noun:a unit of information equal to 1024 mebibytes or 2^30 bytes	noun:a castrated tomcat
 GID	1	
 GIE	1	
-GIF	1	
+GIF	1		noun:a short moving picture
 GIG	3		noun:long and light rowing boat	noun:an implement with a shaft and barbed point used for catching fish	noun:a cluster of hooks that is drawn through a school of fish to hook their bodies
 GIN	3		noun:strong liquor flavored with juniper berries	verb:separate the seeds from with a cotton gin	noun:a trap for birds or small mammals
 GIO	1	
@@ -454,6 +465,7 @@ GOT	2	GET	verb:come into the possession of something concrete or abstract	verb:e
 GOV	1	
 GOX	1	
 GOY	1		noun:a Christian as contrasted with a Jew
+GPS	1		noun:a navigational system involving satellites and computers that can determine the latitude and longitude of a receiver on Earth by computing the time difference for signals from different satellites to reach the receiver	noun:a system that shows where you are
 GUB	1	
 GUE	1	
 GUL	1	
@@ -532,6 +544,7 @@ ICH	1
 ICK	1	
 ICY	2		adj:devoid of warmth and cordiality	adj:extremely cold	adj:covered with or containing or consisting of ice
 IDE	1	
+IDK	1		other:I don't know
 IDS	1	ID	noun:a state in the Rocky Mountains	noun:a card or badge used to identify the bearer	noun:primitive instincts and energies underlying all psychic activity
 IFF	1	
 IFS	1	
@@ -540,6 +553,7 @@ III	1		noun:the cardinal number that is the sum of one and one and one	adj:being
 ILK	1		noun:a kind of person
 ILL	3		adj:affected by an impairment of normal physical or mental function	adv:in a poor or improper or unsatisfactory manner	adj:resulting in suffering or adversity
 ILX	1		adj:being nine more than fifty
+IMO	1		noun:the United Nations agency concerned with international maritime activities	other:in my opinion
 IMP	1		noun:fairies that are somewhat mischievous	noun:one who is playfully mischievous
 ING	1	
 INK	3		noun:a liquid used for printing or writing or drawing	verb:append one's signature to	noun:dark protective fluid ejected into the water by cuttlefish and other cephalopods
@@ -550,6 +564,7 @@ IOS	1	IO	noun:a maiden seduced by Zeus	noun:the closest of Jupiter's moons
 IRA	1		noun:a militant organization of Irish nationalists who used terrorism and guerilla warfare in an effort to drive British forces from Northern Ireland and achieve a united independent Ireland	noun:a retirement plan that allows you to contribute a limited yearly sum toward your retirement	noun:belligerence aroused by a real or supposed wrong
 IRE	1		noun:a strong emotion	noun:belligerence aroused by a real or supposed wrong
 IRK	1		verb:irritate or vex
+IRL	1		adv:in real life
 ISH	1	
 ISM	1		noun:a belief accepted as authoritative by some group or school
 ISO	1	
@@ -667,11 +682,12 @@ LII	1		adj:being two more than fifty
 LIN	2		noun:United States sculptor and architect whose public works include the memorial to veterans of the Vietnam War in Washington
 LIP	3		noun:either of two fleshy folds of tissue that surround the mouth and play a role in speaking	noun:either of the two parts of a bilabiate corolla or calyx	noun:an impudent or insolent rejoinder
 LIS	1	LI	noun:a soft silver-white univalent element of the alkali metal group	adj:being one more than fifty	noun:Chinese distance measure
-LIT	3		adj:provided with artificial light	noun:the humanistic study of a body of literature	adj:set afire or burning
+LIT	3		adj:provided with artificial light	noun:the humanistic study of a body of literature	adj:exciting or excellent
 LIV	1		adj:being four more than fifty
 LOB	1		verb:propel in a high arc	noun:an easy return of a tennis ball in a high arc	noun:the act of propelling something in a high arc
 LOD	1	
 LOG	3		noun:a segment of the trunk of a tree when stripped of branches	verb:enter into a log, as on ships and planes	verb:cut lumber, as in woods and forests
+LOL	1		other:laughing out loud
 LOO	2		noun:a toilet in Britain
 LOP	1		verb:cut off from a whole	verb:cultivate, tend, and cut back the growth of
 LOR	1	
@@ -714,7 +730,7 @@ MCG	1		noun:one millionth gram
 MED	3		noun:a master's degree in education
 MEE	1	
 MEG	3		noun:the number that is represented as a one followed by 6 zeros
-MEH	1	
+MEH	1		other:said when you don't care much
 MEI	1		noun:Japanese ornamental tree with fragrant white or pink blossoms and small yellow fruits
 MEL	1	
 MEM	3		noun:the 13th letter of the Hebrew alphabet
@@ -848,6 +864,7 @@ OLA	1		noun:leaf or strip from a leaf of the talipot palm used in India for writ
 OLD	3		adj:having lived for a relatively long time or attained a specific age	adj:of long duration	adj:very familiar
 OLE	1	
 OLM	1		noun:European aquatic salamander with permanent external gills that lives in caves
+OMG	1		other:oh my God
 OMS	1	
 ONE	3		adj:used of a single unit or thing	noun:the smallest whole number or a numeral representing this number	noun:a single person or thing
 ONO	1		noun:United States musician who married John Lennon and collaborated with him on recordings
@@ -904,6 +921,7 @@ PAW	3		noun:a clawed foot of an animal especially a quadruped	verb:scrape with t
 PAX	1		noun:a greeting signifying Christian love for those assisting at the Eucharist
 PAY	3		verb:give money, usually in exchange for goods or services	verb:convey, as of a compliment, regards, attention, etc.	noun:something that remunerates
 PCT	1		noun:a proportion in relation to a whole
+PDF	1		noun:a kind of document file
 PDL	1		noun:a unit of force equal to the force that imparts an acceleration of 1 foot/sec/sec to a mass of 1 pound
 PEA	3		noun:seed of a pea plant used for food	noun:the fruit or seed of a pea plant	noun:a leguminous plant of the genus Pisum with small white flowers and long green pods containing edible green seeds
 PEC	1	
@@ -940,6 +958,7 @@ POH	1
 POI	1		noun:Hawaiian dish of taro root pounded to a paste and often allowed to ferment
 POL	2		noun:a person active in party politics
 POM	1		noun:a disparaging term for a British person
+POO	1	
 POP	3		verb:bulge outward	verb:hit a pop-fly	noun:an informal term for a father
 POS	1	PO	noun:a radioactive metallic element that is similar to tellurium and bismuth	noun:a noncommissioned officer in the Navy or Coast Guard with a rank comparable to sergeant in the Army	noun:a European river
 POT	3		noun:metal or earthenware cooking vessel that is usually round and deep	noun:a plumbing fixture for defecation and urination	verb:plant in a pot
@@ -962,6 +981,7 @@ PUR	1
 PUS	2		noun:the tenth month of the Hindu calendar	noun:a fluid product of inflammation
 PUT	3		verb:put into a certain place or abstract location	verb:cause to be in a certain state	verb:formulate in a particular style or language
 PUY	1	
+PWN	1		verb:to beat completely
 PYA	1		noun:100 pyas equal 1 kyat in Myanmar
 PYE	1	
 PYX	1		noun:a chest in which coins from the mint are held to await assay	noun:any receptacle in which wafers for the Eucharist are kept
@@ -1086,6 +1106,7 @@ SKI	3		noun:narrow wood or metal or plastic runners used in pairs for gliding ov
 SKY	3		noun:the atmosphere and outer space as viewed from the earth	verb:throw or toss with a light motion
 SLY	2		adj:marked by skill in deception
 SMA	1	
+SMH	1		other:shaking my head
 SNY	1	
 SOB	2		verb:weep convulsively	noun:a dyspneic condition	noun:insulting terms of address for people who are stupid or irritating or ridiculous
 SOC	1	
@@ -1119,7 +1140,7 @@ SUN	2		noun:the star that is the source of light and heat for the planets in the
 SUP	1		noun:a small amount of liquid food	verb:take solid or liquid food into the mouth a little at a time either by drinking or by eating with a spoon
 SUQ	1	
 SUR	1		noun:a port in southern Lebanon on the Mediterranean Sea
-SUS	1		noun:type genus of the Suidae
+SUS	1		noun:type genus of the Suidae	adj:suspicious
 SWY	1	
 SYE	1	
 SYN	1	
@@ -1142,6 +1163,7 @@ TAV	1
 TAW	1		noun:the 23rd letter of the Hebrew alphabet	noun:a large marble used for shooting in the game of marbles
 TAX	3		noun:charge against a citizen's person or property or activity for the support of government	verb:levy a tax on	verb:set or determine the amount of
 TAY	1		noun:a branch of the Tai languages
+TBH	1		other:to be honest
 TEA	3		noun:a beverage made by steeping tea leaves in water	noun:a light midafternoon meal of tea and sandwiches or cakes	noun:a tropical evergreen shrub or small tree extensively cultivated in e.g. China and Japan and India
 TEC	1		noun:a police officer who investigates crimes
 TED	2		noun:a tough youth of 1950's and 1960's wearing Edwardian style clothes
@@ -1218,6 +1240,7 @@ URD	1		noun:goddess of fate: a giantess who personified the past
 URE	1	
 URN	2		noun:a large vase that usually has a pedestal or feet	noun:a large pot for making coffee or tea
 URP	1	
+USB	1		noun:a plug and socket for joining devices
 USE	3		verb:put into service	noun:the act of using	noun:what something is used for
 UTA	1		noun:a reptile genus of Iguanidae
 UTE	1		noun:a member of the Shoshonean people of Utah and Colorado and New Mexico	noun:the Shoshonean language spoken by the Utes
@@ -1245,6 +1268,7 @@ VIG	1
 VII	1		noun:the cardinal number that is the sum of six and one	adj:being one more than six
 VIM	1		noun:a healthy capacity for vigorous activity	noun:an imaginative lively style
 VIN	1	
+VIP	1		noun:an important or influential person	noun:a very important person
 VIS	1	VI	noun:the cardinal number that is the sum of five and one	adj:denoting a quantity consisting of six items or units	noun:more than 130 southeastern Virgin Islands
 VLY	1	
 VOE	1	
@@ -1285,15 +1309,18 @@ WIT	3		noun:a message whose ingenuity or verbal skill or incongruity has the pow
 WIZ	1		noun:someone who is dazzlingly skilled in any field
 WOE	2		noun:misery resulting from affliction	noun:intense mournfulness
 WOF	1	
+WOG	1		noun:term used by the British to refer to people of color from Africa or Asia
 WOK	1		noun:pan with a convex bottom
 WON	2	WIN	verb:be the winner in a contest or competition	verb:win something through one's efforts	noun:a victory
 WOO	3		verb:seek someone's favor	verb:make amorous advances towards
+WOP	1		noun:offensive term for a person of Italian descent
 WOS	1	
 WOT	1	
 WOW	3		noun:a joke that seems extremely funny	verb:impress greatly
 WOX	1	
 WPM	1		noun:the rate at which words are produced
 WRY	1		adj:humorously sarcastic or mocking	adj:bent to one side
+WTF	1		other:said in surprise or anger
 WUD	1	
 WUS	1	WU	noun:a dialect of Chinese spoken in the Yangtze delta
 WYE	1		noun:the 25th letter of the Roman alphabet
@@ -1330,6 +1357,7 @@ YET	3		adv:up to the present time	adv:used in negative statement to describe a s
 YEW	1		noun:wood of a yew	noun:any of numerous evergreen trees or shrubs having red cup-shaped berries and flattened needlelike leaves
 YEX	1	
 YGO	1	
+YID	1		noun:offensive term for a Jew
 YIN	3		noun:the dark negative feminine principle in Chinese dualistic cosmology
 YIP	2		noun:a sharp high-pitched cry	verb:bark in a high-pitched tone
 YOB	1		noun:a cruel and brutal fellow

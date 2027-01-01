@@ -374,7 +374,7 @@ AMOLE	1
 AMONG	2		other:in the middle of; one of a group
 AMORA	1		noun:one of a group of rabbis who discussed the Mishnaic law in the law schools of Palestine and Mesopotamia where they explained and applied earlier teachings and whose discussions are recorded in the Talmud
 AMORT	1		adj:utterly cast down
-AMOUR	1	
+AMOUR	1		noun:a usually secretive or illicit sexual relationship
 AMOVE	1	
 AMOWT	1	
 AMPED	1	AMP	noun:the basic unit of electric current adopted under the Systeme International d'Unites	noun:a nucleotide found in muscle cells and important in metabolism
@@ -569,7 +569,7 @@ ARVOS	1
 ARYLS	1	
 ASANA	1		noun:a posture or manner of sitting
 ASCOT	1		noun:a cravat with wide square ends
-ASCUS	1	
+ASCUS	1		noun:saclike structure in which ascospores are formed through sexual reproduction of ascomycetes
 ASDIC	1		noun:a measuring instrument that sends out an acoustic pulse in water and measures distances in terms of the time for the echo of the pulse to return
 ASHED	1	ASHE	noun:United States tennis player who was the first Black to win United States and English singles championships
 ASHEN	1		adj:anemic looking from illness or emotion	adj:made of wood of the ash tree
@@ -780,6 +780,7 @@ BALER	1	BALE	noun:a large bundle bound for storage or transport	verb:make into a
 BALES	1	BALE	noun:a large bundle bound for storage or transport	verb:make into a bale	noun:a city in northwestern Switzerland
 BALKS	1	BALK	verb:refuse to comply	noun:the area on a billiard table behind the balkline	noun:something immaterial that interferes with or delays action or progress
 BALKY	1		adj:stopping short and refusing to go on
+BALLS	1	BALL	noun:round object that is hit or thrown or kicked in games	noun:a solid projectile that is shot by a musket	noun:an object with a spherical shape
 BALLY	1		adj:informal intensifiers
 BALMS	1	BALM	noun:any of various aromatic resinous substances used for healing and soothing	noun:semisolid preparation applied externally as a remedy or for soothing an irritation
 BALMY	1		adj:informal or slang terms for mentally irregular	adj:mild and pleasant
@@ -877,7 +878,7 @@ BAULK	1		noun:the area on a billiard table behind the balkline	verb:refuse to co
 BAURS	1	
 BAVIN	1	
 BAWDS	1	
-BAWDY	1	
+BAWDY	1		adj:humorously vulgar	noun:lewd or obscene talk or writing
 BAWLS	1	BAWL	verb:shout loudly and without restraint	verb:make a raucous noise	verb:cry loudly
 BAWNS	1	
 BAWRS	1	
@@ -1036,7 +1037,7 @@ BIDDY	1		noun:adult female chicken	noun:young bird especially of domestic fowl
 BIDED	1	BIDE	verb:dwell
 BIDER	1	BIDE	verb:dwell
 BIDES	1	BIDE	verb:dwell
-BIDET	1	
+BIDET	1		noun:a basin for washing genitals and anal area
 BIDIS	1	
 BIDON	1	
 BIELD	1	
@@ -1225,7 +1226,7 @@ BOBOL	1
 BOCCA	1	
 BOCCE	1		noun:Italian bowling played on a long narrow dirt court
 BOCCI	1		noun:Italian bowling played on a long narrow dirt court
-BOCHE	1	
+BOCHE	1		noun:offensive term for a person of German descent
 BOCKS	1	BOCK	noun:a very strong lager traditionally brewed in the fall and aged through the winter for consumption in the spring
 BODED	1	BODE	verb:indicate, as with a sign or an omen
 BODES	1	BODE	verb:indicate, as with a sign or an omen
@@ -1334,7 +1335,7 @@ BOSKS	1	BOSK	noun:a small wooded area
 BOSKY	1		adj:covered with or consisting of bushes or thickets
 BOSOM	3		noun:the chest considered as the place where secret thoughts are kept	noun:a close affectionate and protective acceptance	verb:hide in one's bosom
 BOSON	1		noun:any particle that obeys Bose-Einstein statistics but not the Pauli exclusion principle
-BOSSY	1	
+BOSSY	1		adj:offensively self-assured or given to exercising usually unwarranted power
 BOSUN	1		noun:a petty officer on a merchant ship who controls the work of other seamen
 BOTAS	1	BOTA	noun:a wine bottle made of leather
 BOTCH	1		noun:an embarrassing mistake	verb:make a mess of, destroy or ruin
@@ -1403,7 +1404,7 @@ BRANE	1
 BRANK	1	
 BRANS	1	BRAN	noun:broken husks of the seeds of cereal grains that are separated from the flour by sifting	noun:food prepared from the husks of cereal grains
 BRANT	1		noun:small dark geese that breed in the north and migrate southward
-BRASH	1	
+BRASH	1		adj:offensively bold
 BRASS	3		noun:an alloy of copper and zinc	noun:a wind instrument that consists of a brass tube that is blown by means of a cup-shaped or funnel-shaped mouthpiece	noun:the persons who make up a body for the purpose of administering something
 BRAST	1	
 BRATS	2	BRAT	noun:a very troublesome child	noun:a small pork sausage
@@ -2231,7 +2232,7 @@ COOFS	1
 COOKS	2	COOK	verb:prepare a hot meal	verb:prepare for eating by applying heat	noun:someone who cooks food
 COOKY	1		noun:the cook on a ranch or at a camp	noun:any of various small flat sweet cakes
 COOLS	1	COOL	adj:neither warm nor very cold	verb:make cool or cooler	adj:marked by calm self-control
-COOLY	1	
+COOLY	1		noun:an offensive name for an unskilled Asian laborer
 COOMB	1	
 COOMS	1	
 COOMY	1	
@@ -2553,6 +2554,7 @@ DAFFS	1
 DAFFY	1	
 DAGGA	1		noun:relatively nontoxic South African herb smoked like tobacco
 DAGGY	1	
+DAGOS	1	
 DAHLS	1	DAHL	noun:tropical woody herb with showy yellow flowers and flat pods	noun:small highly nutritious seed of the tropical pigeon-pea plant
 DAIKO	1	
 DAILY	3		adv:every day	noun:a newspaper that is published every day	adj:of or belonging to or occurring every day
@@ -2593,6 +2595,7 @@ DARGS	1
 DARIC	1	
 DARIS	1	DARI	noun:an Iranian language spoken in Afghanistan
 DARKS	1	DARK	adj:devoid of or deficient in light or brightness	adj:having a dark hue	adj:brunet
+DARKY	1	
 DARNS	1	DARN	verb:repair by sewing	noun:something of little value	noun:sewing that repairs a worn or torn hole
 DARRE	1	
 DARTS	2		noun:a game in which small pointed missiles are thrown at a dartboard
@@ -2675,7 +2678,7 @@ DEENS	1
 DEEPS	1	DEEP	adj:relatively deep or strong	adj:marked by depth of thinking	adj:having great spatial extension or penetration downward or inward from an outer surface or backward or laterally or outward from a center
 DEERE	1		noun:United States industrialist who manufactured plows suitable for working the prairie soil
 DEERS	1	DEER	noun:distinguished from Bovidae by the male's having solid deciduous antlers
-DEETS	1	
+DEETS	1		noun:details
 DEEVE	1	
 DEEVS	1	
 DEFAT	1		verb:remove the fat from
@@ -2805,7 +2808,7 @@ DIKED	1	DIKE	verb:enclose with a dike	noun:a barrier constructed to contain the 
 DIKER	1	DIKE	verb:enclose with a dike	noun:a barrier constructed to contain the flow of water or to keep out the sea
 DIKES	1	DIKE	verb:enclose with a dike	noun:a barrier constructed to contain the flow of water or to keep out the sea
 DIKEY	1	
-DILDO	1	
+DILDO	1		noun:a vibrating device that substitutes for an erect penis to provide vaginal stimulation
 DILLI	1	
 DILLS	1	DILL	noun:aromatic Old World herb having aromatic threadlike foliage and seeds used as seasoning	noun:aromatic threadlike foliage of the dill plant used as seasoning
 DILLY	1	
@@ -2845,7 +2848,7 @@ DISAS	1	DISA	noun:any orchid of the genus Disa	noun:a combat support agency in t
 DISCI	1	
 DISCO	3		noun:popular dance music	verb:dance to disco music	noun:a public dance hall for dancing to recorded popular music
 DISCS	1	DISC	noun:sound recording consisting of a disk with a continuous groove	noun:something with a round shape resembling a flat circular plate	noun:a memory device consisting of a flat disk covered with a magnetic coating on which information is stored
-DISHY	1	
+DISHY	1		adj:sexually attractive
 DISKS	2	DISK	noun:something with a round shape resembling a flat circular plate	noun:a flat circular plate	verb:draw a harrow over
 DISME	1	
 DITAL	1	
@@ -3274,7 +3277,7 @@ EJECT	2		verb:put out or expel from a place	verb:eliminate	verb:leave an aircraf
 EKING	1	
 EKKAS	1	
 ELAIN	1	
-ELAND	1	
+ELAND	1		noun:either of two large African antelopes of the genus Taurotragus having short spirally twisted horns in both sexes
 ELANS	1	ELAN	noun:a feeling of strong eagerness	noun:distinctive and stylish elegance	noun:enthusiastic and assured vigor and liveliness
 ELATE	1		verb:fill with high spirits
 ELBOW	3		noun:hinge joint between the forearm and upper arm and the corresponding joint in the forelimb of a quadruped	verb:push one's way with the elbows	noun:a sharp bend in a road or river
@@ -3510,6 +3513,7 @@ FADOS	1	FADO	noun:a sad Portuguese folksong
 FAENA	1	
 FAERY	1		noun:a small being, human in form, playful and having magical powers	noun:the enchanted realm of fairies
 FAFFS	1	
+FAGGY	1	
 FAGIN	1		noun:a villainous Jew in a novel by Charles Dickens
 FAGOT	1		verb:ornament or join by faggot stitch	noun:a bundle of sticks and branches bound together	verb:fasten together rods of iron in order to heat or weld them
 FAIKS	1	
@@ -3569,7 +3573,7 @@ FATSO	3		noun:a rotund individual
 FATTY	2		adj:containing or composed of fat	noun:a rotund individual
 FATWA	1		noun:a ruling on a point of Islamic law that is given by a recognized authority
 FAUGH	1	
-FAULD	1	
+FAULD	1		noun:a piece of armor plate below the breastplate
 FAULT	3		noun:a wrong action attributable to bad judgment or ignorance or inattention	noun:an imperfection in an object or machine	verb:put or pin the blame on
 FAUNA	1		noun:all the animal life in a particular region or period	noun:a living organism characterized by voluntary movement
 FAUNS	1	FAUN	noun:ancient Italian deity in human shape, with horns, pointed ears and a goat's tail
@@ -3657,8 +3661,8 @@ FETAS	1
 FETCH	3		verb:go or come after and bring or take back	noun:the action of fetching	verb:be sold for a certain price
 FETED	1	FETE	verb:have a celebration	noun:an elaborate party	noun:an organized series of acts and performances
 FETES	1	FETE	verb:have a celebration	noun:an elaborate party	noun:an organized series of acts and performances
-FETID	1	
-FETOR	1	
+FETID	1		adj:offensively malodorous
+FETOR	1		noun:a distinctive odor that is offensively unpleasant
 FETTA	1	
 FETTS	1	
 FETUS	2		noun:an unborn or unhatched vertebrate in the later stages of development showing the main recognizable features of the mature animal
@@ -3730,6 +3734,7 @@ FINER	2		adj:greater in quality or excellence
 FINES	1	FINE	adj:being satisfactory or in satisfactory condition	adj:minutely precise especially in differences in meaning	adv:an expression of agreement normally occurring at the beginning of a sentence
 FINIS	1		noun:the temporal end	noun:the concluding part of any performance
 FINKS	1	FINK	noun:someone acting as an informer or decoy for the police	verb:take the place of work of someone on strike	verb:confess to a punishable or reprehensible deed, usually under pressure
+FINNA	1	
 FINNY	1	
 FINOS	1	
 FIORD	1		noun:a long narrow inlet of the sea between steep cliffs
@@ -4213,7 +4218,7 @@ GELID	1		adj:extremely cold
 GELLY	1		noun:a type of dynamite in which the nitroglycerin is absorbed in a base of wood pulp and sodium or potassium nitrate
 GELTS	1	GELT	noun:informal terms for money
 GEMEL	1	
-GEMMA	1	
+GEMMA	1		noun:small asexual reproductive structure in e.g. liverworts and mosses that detaches from the parent and develops into a new individual
 GEMMY	1	
 GEMOT	1	
 GENAL	1	
@@ -4289,7 +4294,7 @@ GINGE	1
 GINGS	1	
 GINKS	1	
 GINNY	1	
-GINZO	1	
+GINZO	1		noun:offensive term for a person of Italian descent
 GIPON	1	
 GIPPO	1	
 GIPPY	1	
@@ -4454,6 +4459,7 @@ GOOEY	1		adj:soft and sticky
 GOOFS	1	GOOF	verb:commit a faux pas or a fault or make a serious mistake	noun:a man who is a stupid incompetent fool	noun:a person who amuses others by ridiculous behavior
 GOOFY	2		noun:a cartoon character created by Walt Disney	adj:ludicrous, foolish
 GOOGS	1	
+GOOKS	1	GOOK	noun:any thick, viscous matter
 GOOKY	1	
 GOOLD	1	
 GOOLS	1	
@@ -4859,6 +4865,7 @@ HECKS	1
 HEDER	1	
 HEDGE	2		noun:a fence formed by a row of closely planted shrubs or bushes	verb:avoid or try to avoid fulfilling, answering, or performing	noun:any technique designed to reduce or eliminate financial risk
 HEDGY	1	
+HEEBS	1	
 HEEDS	1	HEED	verb:pay close attention to	noun:paying particular notice
 HEEDY	1	
 HEELS	2	HEEL	noun:the bottom of a shoe or boot	noun:the back part of the human foot	verb:tilt to one side
@@ -4877,6 +4884,7 @@ HELED	1	HEL	noun:goddess of the dead and queen of the underworld
 HELES	1	HEL	noun:goddess of the dead and queen of the underworld
 HELIO	1	
 HELIX	1		noun:a curve that lies on the surface of a cylinder or cone and cuts the element at a constant angle	noun:a structure consisting of something wound in a continuous series of loops	noun:type genus of the family Helicidae
+HELLA	1		adv:very, or a lot of
 HELLO	3		noun:an expression of greeting
 HELLS	1	HELL	noun:any place of pain and turmoil	noun:a cause of difficulty and suffering	noun:the abode of Satan and the forces of evil
 HELMS	1	HELM	noun:steering mechanism for a vessel	noun:a position of leadership	verb:be at or take the helm of
@@ -5020,7 +5028,7 @@ HOMED	1	HOME	adv:at or to or in the direction of one's home or family	noun:where
 HOMER	3		noun:a base hit on which the batter scores a run	noun:ancient Greek epic poet who is believed to have written the Iliad and the Odyssey	verb:hit a home run
 HOMES	2	HOME	adv:at or to or in the direction of one's home or family	noun:where you live at a particular time	noun:housing that someone is living in
 HOMEY	3		adj:having a feeling of home
-HOMIE	1	
+HOMIE	1		noun:a close friend
 HOMME	1	
 HOMOS	1	HOMO	noun:any living or extinct member of the family Hominidae characterized by superior intelligence, articulate speech, and erect carriage
 HONAN	1	
@@ -5033,7 +5041,7 @@ HONEY	3		noun:a sweet yellow liquid produced by bees	noun:a beloved person	adj:o
 HONGI	1	
 HONGS	1	
 HONKS	2	HONK	noun:the cry of a goose	verb:make a loud noise	verb:use the horn of a car
-HONKY	1	
+HONKY	1		noun:offensive names for a White man
 HONOR	3		verb:bestow honor or rewards upon	noun:a tangible symbol signifying approval or distinction	noun:the state of being honored
 HOOCH	2		noun:an illicitly distilled alcoholic liquor
 HOODS	2	HOOD	noun:an aggressive and violent young criminal	verb:cover with a hood	noun:a protective covering that is part of a plant
@@ -5169,7 +5177,7 @@ HYLEG	1
 HYLES	1	
 HYLIC	1	
 HYMEN	1		noun:the god of marriage	noun:a fold of tissue that partly covers the entrance to the vagina of a virgin
-HYMIE	1	
+HYMIE	1		noun:offensive term for a Jew
 HYMNS	1	HYMN	noun:a song of praise	verb:sing a hymn	verb:praise by singing a hymn
 HYNDE	1	
 HYOID	1		noun:a U-shaped bone at the base of the tongue that supports the tongue muscles	adj:of or relating to the hyoid bone
@@ -5184,7 +5192,7 @@ HYSON	1		noun:a Chinese green tea with twisted leaves
 HYTHE	1	
 IAMBI	1	
 IAMBS	1	IAMB	noun:a metrical unit with unstressed-stressed syllables
-IANFU	1	
+IANFU	1		noun:a woman forced into prostitution for Japanese servicemen during World War II
 IBRIK	1	
 ICACO	1		noun:small tropical American tree bearing edible plumlike fruit	noun:plum-shaped whitish to almost black fruit used for preserves
 ICERS	1	
@@ -5424,7 +5432,7 @@ JENNY	2		noun:United States architect who designed the first skyscraper in which
 JERID	1	
 JERKS	2	JERK	verb:pull, or move with a sudden movement	verb:move with abrupt, seemingly uncontrolled motions	noun:a dull stupid fatuous person
 JERKY	2		noun:meat cut in strips and dried in the sun	adj:lacking a steady rhythm	adj:marked by abrupt transitions
-JERRY	1	
+JERRY	1		noun:offensive term for a person of German descent
 JESSE	1	
 JESTS	1	JEST	noun:a humorous anecdote or remark intended to provoke laughter	verb:tell a joke	noun:activity characterized by good humor
 JESUS	2		noun:a teacher and prophet born in Bethlehem and active in Nazareth
@@ -5722,6 +5730,7 @@ KIERS	1
 KIEVE	1	
 KIEVS	1	KIEV	noun:capital and largest city of the Ukraine
 KIGHT	1	
+KIKES	1	
 KIKOI	1	
 KILEY	1		noun:an Australian boomerang
 KILIM	1	
@@ -5857,7 +5866,7 @@ KRAIT	1		noun:brightly colored venomous but nonaggressive snake of southeastern 
 KRANG	1	
 KRANS	1	
 KRANZ	1	
-KRAUT	1	
+KRAUT	1		noun:offensive term for a person of German descent
 KREEP	1	
 KRENG	1	
 KREWE	1	
@@ -6126,7 +6135,7 @@ LERPS	1
 LESBO	1	
 LESES	1	
 LESTS	1	
-LETCH	1	
+LETCH	1		noun:man with strong sexual desires
 LETHE	1		noun:a river in Hades
 LETUP	1		noun:a pause during which things are calm or activities are diminished
 LEUCH	1	
@@ -6256,6 +6265,7 @@ LIVOR	1
 LIVRE	1	
 LLAMA	2		noun:wild or domesticated South American cud-chewing animal related to camels but smaller and lacking a hump
 LLANO	1		noun:an extensive grassy and nearly treeless plain
+LMFAO	1	
 LOACH	1		noun:slender freshwater fishes of Eurasia and Africa resembling catfishes
 LOADS	2		noun:a large number or amount
 LOAFS	1	LOAF	noun:a shaped mass of baked bread that is usually sliced before eating	verb:be lazy or idle	noun:a quantity of food formed in a particular shape
@@ -6810,6 +6820,7 @@ MILCH	1		adj:giving milk
 MILDS	1	MILD	adj:moderate in type or degree or effect or force	adj:humble in spirit or manner	adj:mild and pleasant
 MILER	1		noun:the length of something in miles	noun:a runner in a one-mile race
 MILES	2	MILE	noun:a unit of length equal to 1,760 yards or 5,280 feet	noun:a unit of length used in navigation	noun:a large distance
+MILFS	1	
 MILIA	1	
 MILKO	1	
 MILKS	1	MILK	noun:a white nutritious liquid secreted by mammals and used as food by human beings	verb:take milk from female mammals	noun:produced by mammary glands of female mammals for feeding their young
@@ -6838,7 +6849,7 @@ MINDS	2	MIND	noun:that which is responsible for one's thoughts, feelings, and co
 MINED	1		adj:extracted from a source of supply as of minerals from the earth
 MINER	2		noun:laborer who works in a mine
 MINES	2	MINE	noun:excavation in the earth from which ores and minerals are extracted	noun:explosive device that explodes on contact	verb:get from the earth by excavation
-MINGE	1	
+MINGE	1		noun:vulgar term for a woman's pubic hair or genitals
 MINGS	1	MING	noun:the imperial dynasty of China from 1368 to 1644
 MINGY	1		adj:characterized by or indicative of lack of generosity
 MINIM	1		noun:a British imperial capacity measure equal to 1/60th fluid dram or 0.059194 cubic centimeters	noun:a United States liquid unit equal to 1/60 fluidram	noun:a musical note having the time value of half a whole note
@@ -7135,7 +7146,7 @@ MUSKY	1		adj:resembling the smell of musk
 MUSOS	1	
 MUSSE	1	
 MUSSY	1		adj:dirty and disorderly
-MUSTH	1	
+MUSTH	1		noun:an annual phase of heightened sexual excitement in the males of certain large mammals
 MUSTS	1	MUST	noun:a necessary or essential thing	adj:highly recommended	noun:grape juice before or during fermentation
 MUSTY	1		adj:covered with or smelling of mold	adj:stale and unclean smelling
 MUTCH	1	
@@ -7203,7 +7214,7 @@ NAMES	2		noun:verbal abuse
 NAMMA	1	
 NAMUS	1	
 NANAS	1	
-NANCE	1	
+NANCE	1		noun:offensive term for a homosexual man
 NANCY	2		noun:a city in northeastern France in Lorraine
 NANDU	1		noun:smaller of two tall fast-running flightless birds similar to ostriches but three-toed
 NANNA	1		noun:the mother of your father or mother	noun:wife of Balder	noun:god of the Moon
@@ -7267,6 +7278,7 @@ NEEMS	1	NEEM	noun:large semi-evergreen tree of the East Indies
 NEEPS	1	
 NEESE	1	
 NEEZE	1	
+NEGRO	1		noun:a person with African ancestry, "Negro" and "Negroid" are archaic and pejorative today	adj:having skin rich in melanin pigments
 NEGUS	1		noun:wine and hot water with sugar and lemon juice and nutmeg
 NEIFS	1	
 NEIGH	1		noun:the characteristic sounds made by a horse	verb:make a characteristic sound, of a horse
@@ -7303,6 +7315,7 @@ NEVEL	1
 NEVER	3		adv:not ever	adv:not at all
 NEVES	1	NEVE	noun:the upper part of a glacier where the snow turns to ice
 NEVUS	1		noun:a blemish on the skin that is formed before birth
+NEWBS	1	
 NEWED	1	NEW	adj:not of long duration	adj:original and of a kind not seen before	adj:lacking training or experience
 NEWEL	1		noun:the post at the top or bottom of a flight of stairs	noun:the central pillar of a circular staircase
 NEWER	2	NEW	adj:not of long duration	adj:original and of a kind not seen before	adj:lacking training or experience
@@ -7336,8 +7349,10 @@ NIFFS	1	NIFF	noun:an unpleasant smell
 NIFFY	1		adj:malodorous
 NIFTY	2		adj:very good
 NIGER	1		noun:an African river	noun:a landlocked republic in West Africa
+NIGGA	1	
 NIGHS	1	NIGH	adj:not far distant in time or space or degree or circumstances	adv:near in time or place or relationship	adv:slightly short of or not quite accomplished
 NIGHT	3		noun:the time after sunset and before sunrise while it is dark outside	noun:a period of ignorance or backwardness or gloom	noun:the period spent sleeping
+NIGRA	1	
 NIHIL	1		noun:nil
 NIKAB	1	
 NIKAH	1	
@@ -7415,7 +7430,7 @@ NONYL	1
 NOOBS	1	
 NOOIT	1	
 NOOKS	1	NOOK	noun:a sheltered and secluded place	noun:an interior angle formed by two meeting walls
-NOOKY	1	
+NOOKY	1		noun:slang for sexual intercourse
 NOONS	1	NOON	noun:the middle of the day
 NOOPS	1	
 NOOSE	2		noun:a trap for birds or small mammals	verb:make a noose in or of	noun:a loop formed in a cord or rope by means of a slipknot
@@ -7429,7 +7444,7 @@ NORTH	2		noun:the region of the United States lying to the north of the Mason-Di
 NOSED	1		adj:having a nose especially of a specified kind
 NOSER	1	NOSE	noun:the organ of smell and entrance to the respiratory tract	noun:a front that resembles a human nose	verb:search or inquire in a meddlesome way
 NOSES	2	NOSE	noun:the organ of smell and entrance to the respiratory tract	noun:a front that resembles a human nose	verb:search or inquire in a meddlesome way
-NOSEY	1	
+NOSEY	1		adj:offensively curious or inquisitive
 NOTAL	1	
 NOTCH	3		verb:cut or make a notch into	noun:a V-shaped indentation	noun:the location in a range of mountains of a geological formation that is lower than the surrounding peaks
 NOTED	3		adj:widely known and esteemed
@@ -7785,6 +7800,7 @@ PAIRE	1
 PAIRS	2	PAIR	noun:a set of two similar things considered as a unit	noun:two items of the same kind	noun:two people considered as a unit
 PAISA	1		noun:a fractional monetary unit in Bangladesh and India and Nepal and Pakistan
 PAISE	1	
+PAKIS	1	
 PAKKA	1	
 PALAS	1		noun:East Indian tree bearing a profusion of intense vermilion velvet-textured blooms and yielding a yellow dye
 PALAY	1	
@@ -7974,7 +7990,7 @@ PENED	1	PEN	noun:a writing implement with a point from which ink flows	verb:prod
 PENES	1	PEN	noun:a writing implement with a point from which ink flows	verb:produce a literary work	noun:an enclosure for confining livestock
 PENGO	1		noun:formerly the basic unit of money in Hungary until it was replaced by the forint in 1946	noun:a Dravidian language spoken in south central India
 PENIE	1	
-PENIS	1	
+PENIS	1		noun:the male sex organ
 PENKS	1	
 PENNA	1	
 PENNE	1		noun:pasta in short tubes with diagonally cut ends
@@ -8141,6 +8157,7 @@ PISCO	1
 PISES	1	
 PISKY	1	
 PISOS	1	
+PISSY	1	
 PISTE	1		noun:a flat rectangular area for fencing bouts	noun:a ski run densely packed with snow
 PITAS	1	PITA	noun:usually small round bread that can open into a pocket for filling
 PITCH	3		verb:throw or toss with a light motion	noun:the property of sound that varies with variation in the frequency of vibration	verb:move abruptly
@@ -8293,7 +8310,7 @@ POOPS	1	POOP	noun:a stupid foolish person	noun:slang terms for inside informatio
 POORI	1	
 POORT	1	
 POOTS	1	
-POOVE	1	
+POOVE	1		noun:offensive term for a homosexual man
 POOVY	1	
 POPES	1	POPE	noun:the head of the Roman Catholic Church	noun:English poet and satirist
 POPPA	1	
@@ -8309,7 +8326,7 @@ PORGE	1
 PORGY	1		noun:lean flesh of fish found in warm waters of southern Atlantic coast of the United States	noun:important deep-bodied food and sport fish of warm and tropical coastal waters
 PORKS	1	PORK	noun:meat from a domestic hog or pig	noun:a legislative appropriation designed to ingratiate legislators with their constituents
 PORKY	1	
-PORNO	1	
+PORNO	1		noun:creative activity of no literary or artistic value other than to stimulate sexual desire
 PORTA	1		noun:an aperture or hole that opens into a bodily cavity
 PORTS	2	PORT	noun:a place where people and merchandise can enter or leave a country	noun:sweet dark-red dessert wine originally from Portugal	noun:an opening for firing through
 PORTY	1	
@@ -8565,6 +8582,7 @@ PUTTO	1
 PUTTS	1	PUTT	verb:strike lightly, with a putter	noun:hitting a golf ball that is on the green using a putter	verb:hit a putt
 PUTTY	2		noun:a dough-like mixture of whiting and boiled linseed oil	verb:apply putty in order to fix or fill
 PUZEL	1	
+PWNED	1	
 PYATS	1	
 PYETS	1	
 PYGAL	1	
@@ -8734,7 +8752,7 @@ RANAS	1	RANA	noun:type genus of the Ranidae
 RANCE	1	
 RANCH	3		noun:farm consisting of a large tract of land along with facilities needed to raise livestock	verb:manage or run a ranch
 RANDS	1	RAND	noun:the basic unit of money in South Africa	noun:United States writer noted for her polemical novels and political conservativism	noun:a rocky region in the southern Transvaal in northeastern South Africa
-RANDY	1	
+RANDY	1		adj:feeling great sexual desire
 RANEE	1		noun:a Hindu princess or the wife of a raja
 RANGA	1	
 RANGE	3		noun:an area in which something acts or operates or has power or control: "the range of a supersonic jet"	verb:change or be different within limits	noun:the limits within which something can be effective
@@ -9084,7 +9102,7 @@ ROAST	3		verb:cook with dry heat, usually in an oven	noun:a piece of meat roaste
 ROATE	1	
 ROBED	1		adj:dressed or clothed especially in fine attire
 ROBES	2	ROBE	noun:any loose flowing garment	verb:clothe formally	noun:outerwear consisting of a long flowing garment used for official or ceremonial occasions
-ROBIN	1	
+ROBIN	1		noun:small Old World songbird with a reddish breast	noun:large American thrush having a rust-red breast and abdomen
 ROBLE	1		noun:large tree of Trinidad and Guyana having odd-pinnate leaves and violet-scented axillary racemes of yellow flowers and long smooth pods	noun:tall graceful deciduous California oak having leathery leaves and slender pointed acorns
 ROBOT	3		noun:a mechanism that can move automatically
 ROCKS	2	ROCK	noun:a lump or mass of hard consolidated mineral matter	verb:move back and forth or sideways	noun:material consisting of the aggregate of minerals like those making up the Earth's crust
@@ -9605,7 +9623,7 @@ SELLE	1
 SELLS	2	SELL	verb:exchange or deliver for money or its equivalent	verb:be sold at a certain price or in a certain way	verb:persuade somebody to accept something
 SELVA	1		noun:a rain forest in a tropical area
 SEMEE	1	
-SEMEN	1	
+SEMEN	1		noun:the thick white fluid containing spermatozoa that is ejaculated by the male genital tract
 SEMES	1	
 SEMIE	1	
 SEMIS	1	SEMI	noun:one of the two competitions in the next to the last round of an elimination tournament	noun:a truck consisting of a tractor and trailer together	noun:a trailer having wheels only in the rear
@@ -9757,7 +9775,7 @@ SHIRT	3		noun:a garment worn on the upper half of the body	verb:put a shirt on
 SHISH	1	
 SHISO	1	
 SHIST	1	
-SHITE	1	
+SHITE	1		noun:obscene terms for feces
 SHITS	1	SHIT	verb:give away information about somebody	verb:have a bowel movement	noun:a small worthless amount
 SHIUR	1	
 SHIVA	1		noun:a period of seven days of mourning after the death of close relative	noun:the auspicious one
@@ -9806,7 +9824,7 @@ SHRUB	1		noun:a low woody perennial plant usually having several major stems
 SHRUG	1		verb:raise one's shoulders to indicate indifference or resignation	noun:a gesture involving the shoulders
 SHTIK	1		noun:a little	noun:a contrived and often used bit of business that a performer uses to steal attention	noun:a prank or piece of clowning
 SHTUM	1	
-SHTUP	1	
+SHTUP	1		noun:slang for sexual intercourse
 SHUCK	1		noun:material consisting of seed coverings and small pieces of stem or leaves that have been separated from the seeds	verb:remove from the shell	verb:remove the shucks from
 SHULE	1	
 SHULN	1	
@@ -10383,6 +10401,8 @@ SPEWY	1
 SPIAL	1	
 SPICA	1		noun:the brightest star in Virgo
 SPICE	3		noun:aromatic substances of vegetable origin used as a preservative	verb:make more interesting or flavorful	noun:any of a variety of pungent aromatic vegetable substances used for flavoring food
+SPICK	1		adj:completely neat and clean
+SPICS	1	SPIC	adj:completely neat and clean
 SPICY	3		adj:producing a burning sensation on the taste nerves
 SPIDE	1	
 SPIED	1	SPY	noun:a secret agent hired by a state to obtain information about its enemies or by a business to obtain industrial secrets from competitors	verb:catch sight of	verb:watch, observe, or inquire secretly
@@ -10425,7 +10445,7 @@ SPOOM	1
 SPOON	3		noun:a piece of cutlery with a shallow bowl-shaped container and a handle	verb:scoop up or take up with a spoon	noun:as much as a spoon will hold
 SPOOR	1		noun:the trail left by a person or an animal
 SPOOT	1	
-SPORE	1	
+SPORE	1		noun:a small usually single-celled asexual reproductive body produced by many nonflowering plants and fungi and some bacteria and protozoans and that are capable of developing into a new individual without sexual fusion
 SPORK	1		noun:trademark for a plastic eating utensil that has both tines and a bowl like a spoon
 SPORT	3		noun:an active diversion requiring physical exertion and competition	noun:the occupation of athletes who compete for pay	verb:wear or display in an ostentatious or proud manner
 SPOSH	1	
@@ -10488,6 +10508,7 @@ STAND	3		verb:be standing	verb:be in some specified state or condition	verb:occu
 STANE	1	
 STANG	1	
 STANK	1	
+STANS	1	
 STAPH	1		noun:spherical Gram-positive parasitic bacteria that tend to form irregular colonies
 STAPS	1	
 STARE	3		verb:look at with fixed eyes	noun:a fixed look with eyes open wide	verb:fixate one's eyes
@@ -10920,7 +10941,7 @@ TAPEN	1
 TAPER	1		verb:diminish gradually	noun:a convex shape that narrows toward a point	noun:the property possessed by a shape that narrows toward a point
 TAPES	2	TAPE	noun:a long thin piece of cloth or paper as used for binding or fastening	noun:a recording made on magnetic tape	verb:fasten or attach with tape
 TAPET	1	
-TAPIR	1	
+TAPIR	1		noun:large inoffensive chiefly nocturnal ungulate of tropical America and southeast Asia having a heavy body and fleshy snout
 TAPIS	1		noun:a heavy textile with a woven design
 TAPPA	1		noun:the thin fibrous bark of the paper mulberry and Pipturus albidus	noun:a paperlike cloth made in the South Pacific by pounding tapa bark
 TAPUS	1	
@@ -11127,6 +11148,7 @@ THETA	2		noun:the 8th letter of the Greek alphabet
 THETE	1	
 THEWS	1	
 THEWY	1	
+THICC	1		adj:curvy
 THICK	3		adj:not thin	adj:having component parts closely crowded together	adj:relatively dense in consistency
 THIEF	3		noun:a criminal who takes property belonging to someone else with the intention of keeping it or selling it
 THIGH	3		noun:the part of the leg between the hip and the knee	noun:the upper joint of the leg of a fowl
@@ -12039,7 +12061,7 @@ VUGHS	1
 VUGHY	1	
 VULGO	1	
 VULNS	1	
-VULVA	1	
+VULVA	1		noun:external parts of the female genitalia
 VUTTY	1	
 VYING	1	
 WAACS	1	
@@ -12100,6 +12122,7 @@ WANED	1	WANE	verb:grow smaller	verb:become smaller	noun:a gradual decline
 WANES	1	WANE	verb:grow smaller	verb:become smaller	noun:a gradual decline
 WANEY	1	
 WANGS	1	
+WANKS	1	WANK	noun:slang for masturbation
 WANLE	1	
 WANLY	1		adv:in a weak or pale or languid manner
 WANNA	2		other:an informal way to say want to
@@ -12164,6 +12187,7 @@ WECHT	1
 WEDEL	1		verb:ski, alternating directions
 WEDGE	2		noun:any shape that is triangular in cross section	verb:put, fix, force, or implant	noun:a large sandwich made of a long crusty roll split lengthwise and filled with meats and cheese
 WEDGY	1	
+WEEBS	1	
 WEEDS	2		noun:a black garment worn by a widow as a sign of mourning
 WEEDY	1		adj:abounding with or resembling weeds	adj:being very thin
 WEEKE	1	
@@ -12532,6 +12556,7 @@ YECHS	1
 YECHY	1	
 YEDES	1	
 YEEDS	1	
+YEETS	1	
 YEGGS	1	
 YELKS	1	
 YELLS	2	YELL	verb:utter a sudden loud cry	noun:a loud utterance	verb:utter or declare in a very loud voice
@@ -12628,7 +12653,7 @@ YUCCA	1		noun:any of several evergreen plants of the genus Yucca having usually 
 YUCCH	1	
 YUCKO	1	
 YUCKS	1	
-YUCKY	1	
+YUCKY	1		adj:highly offensive
 YUFTS	1	
 YUGAS	1	
 YUKED	1	

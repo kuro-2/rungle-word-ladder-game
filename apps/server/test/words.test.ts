@@ -15,7 +15,7 @@ it('asks about an unknown word once, then knows it', async () => {
 it('remembers a no, and asks again after a failure', async () => {
   const no = answer(404);
   expect([await isReal('QQDB'), await isReal('QQDB')]).toEqual(['no', 'no']);
-  expect(no).toHaveBeenCalledTimes(1);
+  expect(no).toHaveBeenCalledTimes(2); // once in small letters, once in capitals
   answer(503);
   expect(await isReal('QQDC')).toBe('unsure');
   answer(404);

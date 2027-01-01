@@ -16,7 +16,7 @@ People can play with a friend through a link, with a random person anywhere, wit
 |---|---|
 | R1 | Start and target have the same length: 3, 4, 5 or 6 letters. |
 | R2 | A move changes exactly one letter. Letters are never added, removed or moved. |
-| R3 | Each new word must be a real English word: in our word list, or found in the live dictionary. |
+| R3 | Each new word must be a real English word: in our word list, or found in the live dictionary. Slang, swear words and short forms such as LOL count. Names and misspellings do not. |
 | R4 | A word can appear once per ladder. The start word counts. |
 | R5 | In Together, players alternate. One move per turn. The room creator goes first, then first turn alternates on each new round. |
 | R6 | The game ends when a move produces the target word. |

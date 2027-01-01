@@ -90,16 +90,16 @@ Three parts: word data the game carries, a live check for everything else, and p
 
 | Letters | Accepted words | Everyday words | Can start or end a puzzle | Size, compressed |
 |---|---|---|---|---|
-| 3 | 1,369 | 528 | 335 | 38 KB |
-| 4 | 5,580 | 1,570 | 893 | 139 KB |
-| 5 | 12,746 | 2,288 | 1,045 | 284 KB |
-| 6 | 22,624 | 2,739 | 1,064 | 479 KB |
+| 3 | 1,397 | 528 | 335 | 38 KB |
+| 4 | 5,618 | 1,570 | 893 | 139 KB |
+| 5 | 12,771 | 2,288 | 1,045 | 284 KB |
+| 6 | 22,637 | 2,739 | 1,064 | 479 KB |
 
 One word per line, split by tabs: word, level (1 accepted, 2 everyday, 3 may start or end a puzzle), base word or empty, then up to three `kind:meaning`. No meaning means a real word we cannot explain yet.
 
-The `word-list` package leaves out rude words and many innocent ones with them (PAWN, LUST, SNATCH). The script puts the ordinary ones in WordNet back. They are accepted but never suggested. Words in `words/slurs.ts` are never accepted.
+The `word-list` package leaves out rude words and many innocent ones with them (PAWN, LUST, SNATCH). The script puts the ordinary ones in WordNet back. `scripts/slang.txt` adds slang, swear words and short forms (LOL, DNA). They are all accepted but never start or end a puzzle. No real word is refused for being rude. Insults in `words/unsaid.ts` are accepted from players, but bots and hints go around them when there is another way.
 
-**Live check.** A word that is not in the data is looked up on Wiktionary before it is refused (`words/lookup.ts`). Names, symbols, misspellings and abbreviations do not count. Online the server asks; in Bot and Solo the phone asks. Found words are remembered, on the phone and in the server's memory, never in the database. If Wiktionary cannot be reached the player sees "We couldn't check DOSA just now." It is free and needs no key. Its text is CC BY-SA, credited on the Privacy page.
+**Live check.** A word that is not in the data is looked up on Wiktionary before it is refused (`words/lookup.ts`). Slang, swear words and short forms count. Names, symbols and misspellings do not. Online the server asks; in Bot and Solo the phone asks. Found words are remembered, on the phone and in the server's memory, never in the database. If Wiktionary cannot be reached the player sees "We couldn't check DOSA just now." It is free and needs no key. Its text is CC BY-SA, credited on the Privacy page.
 
 **Puzzles.** `makePuzzle` picks a start word, walks outwards through everyday words, then picks a distance from 3 to 7 swaps and a target at that distance. So every puzzle is solvable and its best route is known. It leaves out the last 400 words the player had (kept on the phone, and per player in the server's memory). Possible puzzles: about 87,000 for 3 letters, 566,000 for 4, 35,000 for 5 and 4,500 for 6.
 

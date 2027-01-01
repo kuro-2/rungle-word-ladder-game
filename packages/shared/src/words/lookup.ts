@@ -1,4 +1,3 @@
-import { SLURS } from './slurs';
 import type { Entry } from './wordlist';
 
 /** A real word with its meanings, `null` for not a word, or `unsure` when the dictionary can't be reached. */
@@ -9,13 +8,14 @@ const SOURCE = 'https://en.wiktionary.org/api/rest_v1/page/definition/';
 const WAIT_MS = 5000;
 const RETRY_MS = 800;
 
-// Names, symbols, prefixes and single letters are not words for a ladder.
+// Names, symbols and prefixes are not words for a ladder. Slang, swear words and short forms (LOL) are.
 const KINDS: Record<string, string> = {
   noun: 'noun', verb: 'verb', adjective: 'adj', adverb: 'adv', pronoun: 'other', preposition: 'other', conjunction: 'other',
-  interjection: 'other', determiner: 'other', article: 'other', numeral: 'other', particle: 'other', contraction: 'other',
+  interjection: 'other', determiner: 'other', article: 'other', phrase: 'other', numeral: 'other', particle: 'other', contraction: 'other',
 };
-const NOT_REAL = /misspelling|letter-case|eye dialect|nonstandard spelling|(initialism|abbreviation|acronym|clipping of the phrase)\b|ISO \d/i;
+const isTypo = (text: string) => /ISO \d/.test(text) || (/misspelling/i.test(text) && !/deliberate/i.test(text));
 const FORM = /\b(?:plural|past|participle|tense|comparative|superlative|singular|gerund)\b.* of ([a-z]+)\b/i;
+// Kinder meanings come first. A rude one shows only when there is no other.
 const RUDE = /sex|genital|intercourse|offensive|slur|breast|prostitut|penis|vulgar|obscene|ethnic/i;
 
 const plain = (html: string) => html
@@ -28,36 +28,39 @@ export function judge(answer: unknown): Entry | null {
   const sections = (answer as { en?: { partOfSpeech?: string; definitions?: { definition?: string }[] }[] } | null)?.en;
   if (!Array.isArray(sections)) return null;
   let base = '', real = false;
-  const meanings: [string, string][] = [];
+  const clean: [string, string][] = [], rude: [string, string][] = [];
   for (const { partOfSpeech = '', definitions = [] } of sections) {
     const kind = KINDS[partOfSpeech.toLowerCase()];
     if (!kind) continue;
     for (const { definition = '' } of definitions) {
       const text = plain(definition);
-      if (!text || NOT_REAL.test(text)) continue;
+      if (!text || isTypo(text)) continue;
       real = true;
       const form = FORM.exec(text);
       if (form) base ||= form[1]!.toUpperCase();
-      if (meanings.length < 3 && !RUDE.test(text)) meanings.push([kind, text.replace(/[.;:]$/, '').slice(0, 160)]);
+      (RUDE.test(text) ? rude : clean).push([kind, text.replace(/[.;:]$/, '').slice(0, 160)]);
     }
   }
-  return real ? [base, ...meanings] : null;
+  return real ? [base, ...(clean.length ? clean : rude).slice(0, 3)] : null;
 }
 
 /** Asks Wiktionary, the open dictionary, about one word. Free, no key, works from phones and the server. */
 export async function lookUp(word: string, fetcher: Fetch, headers?: Record<string, string>): Promise<Found> {
-  if (!/^[A-Z]{3,6}$/.test(word) || SLURS.has(word)) return null;
+  if (!/^[A-Z]{3,6}$/.test(word)) return null;
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), WAIT_MS);
   try {
-    const ask = () => fetcher(SOURCE + word.toLowerCase(), { headers, signal: stop.signal });
-    let res = await ask();
-    if (!res.ok && res.status !== 404) { // busy: wait a moment and try once more
-      await new Promise((r) => setTimeout(r, RETRY_MS));
-      res = await ask();
-    }
-    if (res.status === 404) return null;
-    return res.ok ? judge(await res.json()) : 'unsure';
+    const ask = async (page: string): Promise<Found> => {
+      const get = () => fetcher(SOURCE + page, { headers, signal: stop.signal });
+      let res = await get();
+      if (!res.ok && res.status !== 404) { // busy: wait a moment and try once more
+        await new Promise((r) => setTimeout(r, RETRY_MS));
+        res = await get();
+      }
+      if (res.status === 404) return null;
+      return res.ok ? judge(await res.json()) : 'unsure';
+    };
+    return (await ask(word.toLowerCase())) ?? (await ask(word)); // short forms such as DNA have their page in capitals
   } catch {
     return 'unsure';
   } finally {

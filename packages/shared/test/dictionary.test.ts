@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addWord, judge, lookUp, makePuzzle, remember, route } from '../src';
+import { addWord, botMove, hint, judge, newLadder, lookUp, makePuzzle, remember, route } from '../src';
+import { UNSAID } from '../src/words/unsaid';
 import { load } from './dict';
 
 const lists = Object.fromEntries([3, 4, 5, 6].map((n) => [n, load(n)])) as Record<number, ReturnType<typeof load>>;
@@ -17,6 +18,29 @@ describe('word data', () => {
       expect(lists[w.length]!.all.has(w), w).toBe(true);
       expect(lists[w.length]!.everyday.has(w), w).toBe(false);
     }
+  });
+});
+
+describe('slang and swear words', () => {
+  it('are accepted, work offline, and never start a puzzle or count as everyday', () => {
+    for (const w of ['FUCK', 'SHIT', 'BITCH', 'CUNT', 'WANKER', 'LOL', 'BRB', 'YOLO', 'SIMP', 'RIZZ', 'THICC', 'YEET', 'SUS', 'DNA', ...UNSAID].filter((x) => x.length <= 6)) {
+      const list = lists[w.length]!;
+      expect(list.all.has(w), w).toBe(true);
+      expect(list.ends.includes(w), w).toBe(false);
+      if (UNSAID.has(w)) expect(list.everyday.has(w), w).toBe(false);
+    }
+    expect(lists[4]!.entries.FUCK!.length).toBeGreaterThan(1);
+  });
+  it('ordinary words keep their ordinary meaning', () => {
+    expect(lists[4]!.entries.COWS![0]).toBe('COW');
+    expect(lists[5]!.entries.ROOTS![0]).toBe('ROOT');
+    expect(lists[3]!.entries.CAP![1]![1]).toMatch(/headdress/);
+  });
+  it('bots and hints go around insults when there is another way', () => {
+    const all = new Set(['FAT', 'FAG', 'RAT', 'RAG', 'FAN', 'RAN']), none = new Set<string>();
+    const ladder = newLadder('FAT', 'RAG');
+    expect(hint(ladder, 2, none, all)).toEqual({ index: 0, letter: 'R' });
+    for (let i = 0; i < 60; i++) for (const bot of ['pip', 'dot', 'max'] as const) expect(botMove(bot, ladder, 0, none, all)).not.toBe('FAG');
   });
 });
 
@@ -54,9 +78,17 @@ describe('live dictionary', () => {
     expect(judge(html('Noun', '', 'A round, flat <a href="/wiki/bread">bread</a>.'))).toEqual(['', ['noun', 'A round, flat bread']]);
     expect(judge(html('Noun', '<span>plural</span> of <i>dosa</i>'))?.[0]).toBe('DOSA');
   });
-  it('refuses names, symbols, misspellings, abbreviations and other languages', () => {
-    for (const no of [html('Proper noun', 'A city.'), html('Symbol', 'A code.'), html('Verb', 'Misspelling of receive.'), html('Noun', 'Initialism of something.'), html('Article', 'Deliberate misspelling of the.'), { fr: [] }, null])
+  it('refuses names, symbols, misspellings and other languages', () => {
+    for (const no of [html('Proper noun', 'A city.'), html('Symbol', 'A code.'), html('Verb', 'Misspelling of receive.'), { fr: [] }, null])
       expect(judge(no)).toBeNull();
+  });
+  it('accepts slang, swear words and short forms', async () => {
+    for (const yes of [html('Phrase', 'Alternative letter-case form of YOLO.'), html('Noun', 'Initialism of something.'), html('Article', 'Deliberate misspelling of the.'), html('Noun', 'An offensive word.')])
+      expect(judge(yes)).not.toBeNull();
+    expect(judge(html('Noun', 'A vulgar word.', 'A kind word.'))).toEqual(['', ['noun', 'A kind word']]);
+    expect(judge(html('Noun', 'A vulgar word.'))).toEqual(['', ['noun', 'A vulgar word']]);
+    const capitals = async (url: string) => (url.endsWith('/DNA') ? reply(200, html('Noun', 'Initialism of deoxyribonucleic acid.'))() : reply(404)());
+    expect(await lookUp('DNA', capitals)).toEqual(['', ['noun', 'Initialism of deoxyribonucleic acid']]);
   });
   it('tells "not a word" from "could not ask"', async () => {
     expect(await lookUp('ZZXY', reply(404))).toBeNull();

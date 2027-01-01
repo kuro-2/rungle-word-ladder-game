@@ -1,0 +1,205 @@
+# Slang, swear words and short forms the other sources lack. One per line, with a meaning after a tab where a friendly one helps.
+# Words without a meaning get one from the live dictionary. They are accepted, never suggested.
+aint
+arse
+arses
+atm	noun:a machine that gives out cash from your bank account
+awol	adj:away without permission
+badass
+balls
+bestie	noun:a best friend
+bff	noun:best friend forever
+biatch
+bitch
+bitchy
+bling
+blud
+boner
+bonk
+boob
+boobs
+booty
+bougie	adj:fancy, or trying to look fancy
+boujee	adj:fancy, or trying to look fancy
+brb	other:be right back
+bruh	other:said in surprise or disbelief
+bruv
+btw	other:by the way
+bugger
+cap	noun:a lie, as in "no cap"
+ceo	noun:the person in charge of a company
+chad
+chav
+clit
+cock
+cocks
+crap
+crappy
+cringe	adj:embarrassing to watch
+cum
+cunt
+cunts
+cuz
+damn
+dank	adj:excellent, said of a joke or meme
+dawg	noun:a close friend
+deets	noun:details
+dick
+dicks
+dildo
+dildos
+dis
+diss	verb:to speak badly of someone
+dissed
+diy	noun:making or mending things yourself
+dna	noun:the stuff in cells that carries genes
+dope
+douche
+dude
+dudes
+dumbo
+dunno
+emo
+faq	noun:questions people often ask, with answers
+fam	noun:close friends, treated like family
+fap
+fart
+farts
+farted
+feck
+finna
+fomo	noun:fear of missing out
+frig
+fuck
+fucks
+fucked
+fucker
+fugly
+fuk
+fyi	other:for your information
+gif	noun:a short moving picture
+glam
+gonna
+goof
+gotta
+gps	noun:a system that shows where you are
+gtfo
+hella	adv:very, or a lot of
+homie	noun:a close friend
+homies
+horny
+html	noun:the code web pages are written in
+idk	other:I don't know
+imo	other:in my opinion
+innit
+irl	adv:in real life
+jizz
+kinda
+kink
+kinky
+legit
+lit	adj:exciting or excellent
+lmao	other:laughing very hard
+lmfao
+lol	other:laughing out loud
+lols
+lulz
+meh	other:said when you don't care much
+meme
+memes
+milf
+milfs
+mofo
+naff
+nah
+newb
+newbs
+nooky
+noob	noun:a beginner
+noobs
+nope
+nsfw	adj:not safe to look at while at work
+omg	other:oh my God
+pdf	noun:a kind of document file
+perv
+pervs
+phat	adj:excellent
+pics
+pissed
+pissy
+piss
+pogs
+poo
+poop
+poops
+pooped
+porn
+porno
+prick
+pricks
+pube
+pubes
+pussy
+pwn	verb:to beat completely
+pwned
+rizz	noun:charm that attracts people
+rofl	other:rolling on the floor laughing
+sassy
+savage
+schlep
+selfie
+shag
+shit
+shits
+shitty
+shite
+simp	noun:someone who does too much for a person they fancy
+simps
+skank
+slag
+slags
+slay	verb:to do something brilliantly
+slut
+sluts
+slutty
+smh	other:shaking my head
+snog
+snogs
+stan	noun:a very keen fan
+stans
+sus	adj:suspicious
+swag	noun:style and confidence
+tbh	other:to be honest
+thicc	adj:curvy
+thot
+tit
+tits
+titty
+tldr	noun:a short summary
+tosser
+turd
+turds
+twat
+twats
+twerk
+twerks
+usb	noun:a plug and socket for joining devices
+vibe
+vibes
+vip	noun:a very important person
+wank
+wanker
+wanna
+wanks
+wassup
+weeb
+weebs
+whore
+whores
+wifi	noun:internet without a cable
+woke
+wtf	other:said in surprise or anger
+yeet	verb:to throw something hard
+yeets
+yolo	other:you only live once
+yup

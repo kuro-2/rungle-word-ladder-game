@@ -1,4 +1,5 @@
 import type { Ladder, LadderStatus, PlayerSlot, Reject, WordSet } from './types';
+import { UNSAID } from '../words/unsaid';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -140,11 +141,12 @@ export function route(
   return null;
 }
 
-/** Best route from the current word: everyday words first, then the full list. */
+/** Best route from the current word: everyday words first, then the full list, and words the game would rather not say last. */
 export function bestRoute(ladder: Ladder, everyday: WordSet, all: WordSet): string[] | null {
   const from = currentWord(ladder);
   const blocked = blockedWords(ladder);
-  return route(from, ladder.target, everyday, blocked) ?? route(from, ladder.target, all, blocked);
+  return route(from, ladder.target, everyday, blocked) 
+    ?? route(from, ladder.target, all, new Set([...blocked, ...UNSAID])) ?? route(from, ladder.target, all, blocked);
 }
 
 /** The same, as a number of swaps. */
