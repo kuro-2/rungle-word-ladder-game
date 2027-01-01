@@ -1,13 +1,14 @@
 import { BRAND } from '@rungle/shared';
-import type { FriendView, PersonView } from '@rungle/shared/protocol';
+import type { FriendView } from '@rungle/shared/protocol';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { Button, LinkButton, TextButton } from '../components/Button';
-import { CloseIcon, MoreIcon } from '../components/icons';
-import { SafetySheet } from '../components/SafetySheet';
+import { ChatIcon, CloseIcon } from '../components/icons';
 import { ServerGate } from '../components/ServerGate';
-import { BottomNav, Sheet } from '../components/ui';
+import { Badge, BottomNav } from '../components/ui';
 import { api, errorText } from '../net/api';
+import { useChat } from '../net/chat';
 import { useFriends, whereabouts } from '../net/friends';
 import { useSession } from '../net/session';
 import { share } from '../net/share';
@@ -20,8 +21,7 @@ function FriendList() {
   const { data, error, reload } = useFriends();
   const [username, setUsername] = useState('');
   const [said, setSaid] = useState<{ bad: boolean; text: string } | null>(null);
-  const [open, setOpen] = useState<PersonView | null>(null);
-  const [safety, setSafety] = useState<PersonView | null>(null);
+  const unread = useChat((s) => s.unread);
 
   const run = (work: Promise<unknown>) => work.then(reload, (e) => setSaid({ bad: true, text: errorText(e) }));
   const add = async () => {
@@ -49,7 +49,7 @@ function FriendList() {
       <span><b>{f.name}</b>{whereabouts(f)}</span>
       {f.status === 'online' && <LinkButton size="small" tone="sun" to={`/new?friend=${f.id}`}>Play</LinkButton>}
       {f.status === 'away' && <LinkButton size="small" tone="sky" to="/new">Send link</LinkButton>}
-      <button type="button" className={css.square} aria-label={`More about ${f.name}`} onClick={() => setOpen(f)}><MoreIcon /></button>
+      <Link to={`/chat/${f.id}`} className={css.square} style={{ position: 'relative' }} aria-label={`Chat with ${f.name}`}><ChatIcon /><Badge n={unread[f.id] ?? 0} /></Link>
     </div>
   );
 
@@ -83,15 +83,6 @@ function FriendList() {
         {!data && <p role="status">{error || 'Looking for your friends.'}</p>}
         <BottomNav />
       </main>
-      {open && (
-        <Sheet label={open.name} onClose={() => setOpen(null)}>
-          <h2>{open.name}</h2><p>{open.username}</p>
-          <Button size="medium" tone="sky" onClick={() => { void run(api('DELETE', `/friends/${open.id}`)); setOpen(null); }}>Remove from friends</Button>
-          <Button size="medium" tone="sky" onClick={() => { setSafety(open); setOpen(null); }}>Report or block</Button>
-          <Button size="medium" onClick={() => setOpen(null)}>Close</Button>
-        </Sheet>
-      )}
-      {safety && <SafetySheet person={safety} onClose={() => setSafety(null)} onBlocked={() => { setSafety(null); reload(); }} />}
     </div>
   );
 }

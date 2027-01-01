@@ -1,11 +1,11 @@
-import { checkPair, pickPuzzle, plural, type Puzzle, type WordLength } from '@rungle/shared';
+import { checkPair, plural, type Puzzle, type WordLength } from '@rungle/shared';
 import type { Style, Timer } from '@rungle/shared/protocol';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../components/Button';
 import { ServerGate } from '../components/ServerGate';
 import { LengthPicker, ScreenHeader } from '../components/ui';
-import { loadDict, useDict } from '../game/dict';
+import { askDictionary, loadDict, newPuzzle, played, useDict } from '../game/dict';
 import { makeGame, useLocalGames } from '../game/local';
 import { setLetters, usePrefs } from '../game/prefs';
 import { goOnline, send, useNet } from '../net/online';
@@ -41,10 +41,27 @@ export function Setup({ mode }: { mode: 'friend' | 'solo' }) {
   const phase = useNet((s) => s.phase);
 
   const { dict, failed, retry } = useDict(letters);
-  const first = useMemo(() => dict && pickPuzzle(dict.puzzles), [dict]);
+  const first = useMemo(() => dict && newPuzzle(dict, letters), [dict, letters]);
   const puzzle = picked[letters] ?? first;
   const typed = a !== '' || b !== '';
-  const check = useMemo(() => (dict ? checkPair(a, b, letters, dict.everyday, dict.all) : null), [dict, a, b, letters]);
+  // Words we don't carry are checked with the live dictionary, once typing pauses.
+  const [asked, setAsked] = useState<Record<string, 'no' | 'unsure' | 'yes'>>({});
+  const unknown = own && dict ? [a, b].filter((w) => w.length === letters && !dict.all.has(w)).join(' ') : '';
+  useEffect(() => {
+    if (!unknown) return;
+    const timer = setTimeout(() => {
+      for (const w of unknown.split(' ')) void askDictionary(w).then((found) => setAsked((s) => ({ ...s, [w]: found === 'unsure' ? 'unsure' : found ? 'yes' : 'no' })));
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [unknown]);
+  const check = useMemo(() => {
+    if (!dict) return null;
+    const result = checkPair(a, b, letters, dict.everyday, dict.all);
+    if (result.ok || result.problem !== 'UNKNOWN_WORD') return result;
+    const word = dict.all.has(a) ? b : a;
+    if (asked[word] === 'no') return { ...result, message: `${word} isn't in our word list.` };
+    return { ...result, message: asked[word] === 'unsure' ? `We couldn't check ${word} just now.` : `Checking ${word}.` };
+  }, [dict, a, b, letters, asked]);
   const ready = own ? !!check?.ok : !!puzzle;
 
   if (!name && mode === 'friend') return <Navigate to={`/me?next=${encodeURIComponent('/new' + (friend ? `?friend=${friend}` : ''))}`} replace />;
@@ -64,6 +81,7 @@ export function Setup({ mode }: { mode: 'friend' | 'solo' }) {
       setBusy(false);
       return setError(answer.code === 'TOO_FAST' ? 'That was a lot of ladders. Wait a minute, then try again.' : "We couldn't make your ladder. Try again.");
     }
+    played(letters, x, y);
     if (friend) void send('friend:invite', { playerId: friend, code: answer.code });
     void go(`/r/${answer.code}`, { replace: true });
   };
@@ -97,7 +115,11 @@ export function Setup({ mode }: { mode: 'friend' | 'solo' }) {
               <Blocks word={puzzle[1]} dark />
               <b>Best route: {plural(puzzle[2], 'swap')}</b>
               <Blocks word={puzzle[0]} />
-              <Button size="small" tone="butter" className={css.another} onClick={() => dict && setPicked((p) => ({ ...p, [letters]: pickPuzzle(dict.puzzles, { start: puzzle[0], target: puzzle[1] }) }))}>Show another pair</Button>
+              <Button size="small" tone="butter" className={css.another} onClick={() => {
+                if (!dict) return;
+                played(letters, puzzle[0], puzzle[1]);
+                setPicked((p) => ({ ...p, [letters]: newPuzzle(dict, letters) }));
+              }}>Show another pair</Button>
             </>}
           </div>
         )}

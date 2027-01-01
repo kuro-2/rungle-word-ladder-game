@@ -76,14 +76,22 @@ export function goBack(ladder: Ladder): Ladder {
   return { ...ladder, moves: ladder.moves.slice(0, -1), banned: [...ladder.banned, last.word] };
 }
 
-/** Each word's neighbours, worked out once per word list. Lists never change after loading. */
+/** Each word's neighbours, worked out once per word list. Add words with `addWord` so this stays right. */
 const known = new WeakMap<WordSet, Map<string, string[]>>();
-function knownNeighbours(word: string, words: WordSet): string[] {
+export function knownNeighbours(word: string, words: WordSet): string[] {
   let byWord = known.get(words);
   if (!byWord) known.set(words, (byWord = new Map()));
   let found = byWord.get(word);
   if (!found) byWord.set(word, (found = neighbours(word, words)));
   return found;
+}
+
+/** Adds a word found by a live check, so routes can use it from now on. */
+export function addWord(words: Set<string>, word: string): void {
+  if (words.has(word)) return;
+  words.add(word);
+  const byWord = known.get(words);
+  for (const near of neighbours(word, words)) byWord?.get(near)?.push(word);
 }
 
 /**

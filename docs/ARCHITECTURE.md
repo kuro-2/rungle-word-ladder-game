@@ -31,6 +31,7 @@ Limits checked on 31 December 2026. Check again before launch.
 | Game server | Render free web service, Singapore | 750 hours a month, 512 MB memory, sleeps after 15 idle minutes | One process, wake-up screen |
 | Database | Neon free Postgres, Singapore | 1 GB storage, 100 compute hours a month, sleeps after 5 idle minutes | No polling, few writes (section 8) |
 | Sign-in | Guest token, plus Google Identity Services | None that matters here | Google is optional |
+| Missing words | Wiktionary, asked live | Fair use, no key | See section 5 |
 | Meanings | WordNet, bundled in the app | No limit, no API | Built by our script |
 | Word list | `word-list` package (MIT) | No limit | Built by our script |
 | Name filter | `obscenity` package (MIT) | No limit | Runs on the server |
@@ -83,20 +84,24 @@ The rules live once, in `packages/shared/engine`. The phone uses them for instan
 
 ## 5. Dictionary
 
-`node scripts/build-dictionary.mjs` writes to `apps/web/public/dict`. Tested output:
+Three parts: word data the game carries, a live check for everything else, and puzzles made while playing.
 
-| Letters | Accepted words | Everyday words | Size, compressed |
-|---|---|---|---|
-| 3 | 1,300 | 528 | 37 KB |
-| 4 | 5,469 | 1,571 | 141 KB |
-| 5 | 12,578 | 2,289 | 290 KB |
-| 6 | 22,342 | 2,739 | 491 KB |
+**Word data.** `npm run dict` writes `<N>.txt` to `apps/web/public/dict`. Commit the output, so deploys do not depend on the script. The server copies the same files at build time and drops the meanings to save memory. It has to be on the phone: bots, hints and the best route look at thousands of words per move, and Bot and Solo must work offline.
 
-- `<N>.json`: `{ "SOOT": ["", ["noun","a black..."], ["verb","coat with soot"]], "WENT": ["GO", ["verb","change location"]] }`. First item is the base word or empty. No further items means a real word without a meaning.
-- `everyday-<N>.json`: array of common words for bots, hints and best route.
-- `puzzles-<N>.json`: 400 pairs, `["PILL","BARN",5,"medium"]`, all solvable with everyday words.
+| Letters | Accepted words | Everyday words | Can start or end a puzzle | Size, compressed |
+|---|---|---|---|---|
+| 3 | 1,369 | 528 | 335 | 38 KB |
+| 4 | 5,580 | 1,570 | 893 | 139 KB |
+| 5 | 12,746 | 2,288 | 1,045 | 284 KB |
+| 6 | 22,624 | 2,739 | 1,064 | 479 KB |
 
-The output is already in this package. Commit it, so deploys do not depend on the script. The server copies the same files at build time, loads words and everyday lists at start and drops the meanings to save memory. Read through the puzzle pairs once by hand before launch and remove odd ones.
+One word per line, split by tabs: word, level (1 accepted, 2 everyday, 3 may start or end a puzzle), base word or empty, then up to three `kind:meaning`. No meaning means a real word we cannot explain yet.
+
+The `word-list` package leaves out rude words and many innocent ones with them (PAWN, LUST, SNATCH). The script puts the ordinary ones in WordNet back. They are accepted but never suggested. Words in `words/slurs.ts` are never accepted.
+
+**Live check.** A word that is not in the data is looked up on Wiktionary before it is refused (`words/lookup.ts`). Names, symbols, misspellings and abbreviations do not count. Online the server asks; in Bot and Solo the phone asks. Found words are remembered, on the phone and in the server's memory, never in the database. If Wiktionary cannot be reached the player sees "We couldn't check DOSA just now." It is free and needs no key. Its text is CC BY-SA, credited on the Privacy page.
+
+**Puzzles.** `makePuzzle` picks a start word, walks outwards through everyday words, then picks a distance from 3 to 7 swaps and a target at that distance. So every puzzle is solvable and its best route is known. It leaves out the last 400 words the player had (kept on the phone, and per player in the server's memory). Possible puzzles: about 87,000 for 3 letters, 566,000 for 4, 35,000 for 5 and 4,500 for 6.
 
 WordNet has no entry for words such as THE and WITH, so `extra-definitions.json` supplies those. Some WordNet meanings are stiff (SOOT is "a black colloidal substance"). Add friendlier ones to that file over time: it wins over WordNet.
 
@@ -139,7 +144,9 @@ Every message is checked with Zod and answered with an ack: `{ ok: true, ... }` 
 | `move:hint` | `{ level: 1 or 2 }` | Refused in Race |
 | `undo:ask`, `undo:answer` | `{}`, `{ yes }` | |
 | `round:next` | `{}` | Starts when both ask |
-| `react` | `{ id: 0 to 3 }` | One every 2 seconds |
+| `react` | `{ id: 0 to 9 }` | One every 2 seconds |
+| `chat:send` | `{ playerId, text }` | Friends, or both in the same open game. 8 in 10 seconds. Returns the message |
+| `chat:seen` | `{ playerId }` | Marks their messages read |
 | `queue:join`, `queue:leave` | `{ letters }`, `{}` | |
 | `friend:invite` | `{ playerId, code }` | Friends only |
 
@@ -155,6 +162,7 @@ Every message is checked with Zod and answered with an ack: `{ ok: true, ... }` 
 | `player:presence` | `{ slot, online, graceEndsAt }` |
 | `queue:matched` | `{ code }` |
 | `reacted` | `{ slot, id }` |
+| `chat:message` | `{ message: { id, from, to, text, at }, name }`, to both people |
 | `friend:invited`, `friend:changed` | `{ from, code }`, `{}` |
 | `room:closed` | `{ reason }`: `replaced` (open in a newer tab), `noShow` (a match never answered), `gone` (account deleted) |
 
@@ -238,6 +246,8 @@ games(
   ladders jsonb not null, hints smallint not null default 0, finished_at timestamptz not null )
 ```
 
+`messages(id, sender, recipient, text, seen, created_at)` holds chat. Messages older than 30 days are deleted together with old rooms, never on a schedule. `reports.messages` keeps the last 20 as proof.
+
 Indexes: `friendships(b)`, `sessions(player_id)`, `rooms(expires_at)`, `games(player1, finished_at)`, `games(player2, finished_at)`. Games against bots and solo games are not saved.
 
 ## 9. Accounts
@@ -258,6 +268,7 @@ Indexes: `friendships(b)`, `sessions(player_id)`, `rooms(expires_at)`, `games(pl
 | `POST /friends` `{ username }` | Ask. If they already asked you, accept |
 | `POST /friends/:id/accept`, `DELETE /friends/:id` | Accept. Decline or remove |
 | `POST /blocks/:id`, `DELETE /blocks/:id` | Block ends the friendship |
+| `GET /chats/:id` | Last 100 messages with this person, and marks them read |
 | `POST /reports` | Report |
 
 ## 10. Safety
@@ -308,7 +319,7 @@ Database migrations run at the start of the server, before it accepts connection
 ## 14. Tests that must exist
 
 - **Engine:** every reject reason, win, stuck, no route, banned words, best route for TOOL to SHOE is 4 and COLD to WARM is 4, SCHOOL to FRIEND has no everyday route
-- **Dictionary:** every puzzle solves in its stated number of swaps
+- **Dictionary:** 200 puzzles in a row solve in their stated swaps without a repeat; real, fake and unreachable live checks
 - **Rooms:** wrong turn, stale version, double tap, both Race players finishing together, undo refused, timer running out, restore after restart
 - **Friends:** both ask at once, block during a game, guest merged into Google
 - **End to end:** two browser contexts finish a Together game and a Race, with one refresh in the middle

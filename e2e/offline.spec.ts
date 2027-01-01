@@ -21,7 +21,7 @@ test('own words get one clear message', async ({ browser }) => {
     ['wil', 'tame', 'Both words need 4 letters.'],
     ['wild', 'wild', 'Pick two different words.'],
     ['zzxy', 'tame', "ZZXY isn't in our word list."],
-    ['wild', 'yebo', "There's no ladder between these. Try another pair."],
+    ['wild', 'ecru', "There's no ladder between these. Try another pair."],
   ] as const) {
     await p.getByLabel('Start word').fill(a);
     await p.getByLabel('Word to reach').fill(b);
@@ -57,6 +57,30 @@ test('solo from a shared link: meanings, refusals, hints and the end', async ({ 
   await expect(p.getByText('4 swaps. You matched the best route. 2 hints used.')).toBeVisible();
 });
 
+test('a real word we do not carry is checked live, kept, and has a meaning', async ({ browser }) => {
+  const p = await phone(browser, 'Aarav');
+  await p.goto('/solo/new?from=DOSE&to=DUST');
+  await p.getByRole('button', { name: 'Start climbing' }).click();
+  await placeWord(p, 'DOSA');
+  await expect(p.locator('[aria-label="Current word: DOSA"]')).toBeVisible();
+  await p.getByRole('button', { name: 'Meaning', exact: true }).click();
+  await expect(p.getByText('A thin South Indian pancake')).toBeVisible();
+  await p.reload();
+  expect(await p.evaluate(() => localStorage.getItem('rungle.words'))).toContain('DOSA');
+  expect(await current(p)).toBe('DOSA');
+});
+
+test('"Show another pair" keeps giving new words', async ({ browser }) => {
+  const p = await phone(browser, 'Aarav');
+  await p.goto('/solo/new');
+  const seen = new Set<string>();
+  for (let i = 0; i < 25; i++) {
+    for (const label of ['Start word: ', 'Word to reach: ']) seen.add((await p.locator(`[aria-label^="${label}"]`).getAttribute('aria-label'))!);
+    await p.getByRole('button', { name: 'Show another pair' }).click();
+  }
+  expect(seen.size).toBe(50);
+});
+
 for (const n of [3, 5, 6]) test(`a bot game with ${n} letters`, async ({ browser }) => {
   const p = await phone(browser, 'Aarav');
   await p.goto('/bot/new');
@@ -76,7 +100,7 @@ test('airplane mode after the first load: Solo still works, and people need a co
   await p.goto('/');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload();
-  await expect.poll(() => p.evaluate(async () => (await (await caches.open('dict')).keys()).length), { timeout: 20_000 }).toBeGreaterThanOrEqual(3);
+  await expect.poll(() => p.evaluate(async () => (await (await caches.open('dict')).keys()).length), { timeout: 20_000 }).toBeGreaterThanOrEqual(1);
   await p.context().setOffline(true);
   await p.reload();
   await p.getByRole('link', { name: 'Solo' }).click();

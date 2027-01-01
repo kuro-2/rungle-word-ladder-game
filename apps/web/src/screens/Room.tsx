@@ -2,6 +2,7 @@ import { BRAND, otherSlot } from '@rungle/shared';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Button, LinkButton, TextButton } from '../components/Button';
+import { GameChat } from '../components/GameChat';
 import { SafetySheet } from '../components/SafetySheet';
 import { ServerGate } from '../components/ServerGate';
 import { Notice } from '../components/ui';
@@ -9,6 +10,7 @@ import { useDict } from '../game/dict';
 import { useLocalGames } from '../game/local';
 import { forgetRoom, joinRoom, leaveRoom, useOnline, useOnlineGame } from '../game/online';
 import { api, errorText } from '../net/api';
+import { useChat } from '../net/chat';
 import { useFriends } from '../net/friends';
 import { useSession } from '../net/session';
 import { Matched } from './Finding';
@@ -26,6 +28,14 @@ function RoomInside({ code }: { code: string }) {
   const face = useSession((s) => s.avatar);
   const { dict, failed, retry } = useDict(room?.letters);
   const [safety, setSafety] = useState(false);
+  const [chatting, setChatting] = useState(false);
+  const otherId = room?.players[otherSlot(room.slot)]?.id ?? null;
+  const unread = useChat((s) => (otherId ? (s.unread[otherId] ?? 0) : 0));
+  const heard = useChat((s) => (s.latest && s.latest.from === otherId ? s.latest.text : null));
+  useEffect(() => { useChat.setState({ playing: otherId }); return () => useChat.setState({ playing: null }); }, [otherId]);
+  const stranger = room?.kind === 'anyone';
+  // Once the game is over and gone, a stranger's messages can't be opened, so don't count them.
+  useEffect(() => () => { if (stranger && otherId) useChat.setState((s) => ({ latest: null, unread: { ...s.unread, [otherId]: 0 } })); }, [stranger, otherId]);
 
   useEffect(() => { void joinRoom(code); return forgetRoom; }, [code]);
   useEffect(() => { if (closed === 'noShow') void go('/anyone', { replace: true }); }, [closed, go]);
@@ -60,7 +70,10 @@ function RoomInside({ code }: { code: string }) {
 
   return (
     <>
-      <GameScreen {...game} dict={dict} myFace={face} onSafety={other ? () => setSafety(true) : undefined}
+      <GameScreen {...game} dict={dict} myFace={face} chat={other ? {
+        unread, heard, open: chatting, toggle: setChatting,
+        draw: (line, back) => <GameChat person={other} stranger={room.kind === 'anyone'} line={line} back={back} onClose={() => setChatting(false)} onReact={game.actions.react} onSafety={() => setSafety(true)} />,
+      } : undefined}
         resultLinks={finished && other && <><AddLink key={other.id} person={other} /><TextButton onClick={() => setSafety(true)}>Report or block</TextButton></>} />
       {safety && other && <SafetySheet person={other} roomCode={room.code} onClose={() => setSafety(false)} onBlocked={home} />}
     </>

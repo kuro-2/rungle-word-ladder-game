@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, jsonb, pgTable, primaryKey, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, index, jsonb, pgTable, primaryKey, smallint, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import type { Ladder } from '@rungle/shared';
 import type { RoomState } from '../rooms/state';
 
@@ -44,8 +44,20 @@ export const reports = pgTable('reports', {
   reported: owned('reported'),
   roomCode: text('room_code'),
   reason: text('reason').notNull(),
+  /** What they last wrote to the one reporting, as proof. */
+  messages: jsonb('messages').$type<{ text: string; at: number }[]>(),
   createdAt: time('created_at').notNull(),
 });
+
+/** Chat. Kept for 30 days. */
+export const messages = pgTable('messages', {
+  id: uuid('id').primaryKey(),
+  sender: owned('sender').notNull(),
+  recipient: owned('recipient').notNull(),
+  text: text('text').notNull(),
+  seen: boolean('seen').notNull().default(false),
+  createdAt: time('created_at').notNull(),
+}, (t) => [index('messages_pair').on(t.recipient, t.sender, t.createdAt), index('messages_sender').on(t.sender), index('messages_created').on(t.createdAt)]);
 
 export const rooms = pgTable('rooms', {
   code: text('code').primaryKey(),

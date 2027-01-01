@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Ladder, LadderStatus, Move, PlayerSlot, WordLength } from './engine/types';
-import { AVATAR_COUNT } from './reactions';
+import { AVATAR_COUNT, CHAT_MAX, REACTIONS } from './reactions';
 
 export * from './reactions';
 
@@ -17,6 +17,9 @@ export type RoomStatus = 'waiting' | 'playing' | 'finished';
 const letters = z.union([z.literal(3), z.literal(4), z.literal(5), z.literal(6)]);
 const word = z.string().regex(/^[A-Z]{3,6}$/);
 const code = z.string().regex(/^[A-Z0-9]{6}$/);
+const chatText = z.string().max(CHAT_MAX * 2)
+  .transform((s) => s.normalize('NFC').replace(/[\p{Cc}\p{Zl}\p{Zp}\s]+/gu, ' ').trim())
+  .pipe(z.string().min(1).max(CHAT_MAX));
 const nothing = z.object({}).optional();
 
 export const clientMessages = {
@@ -36,10 +39,12 @@ export const clientMessages = {
   'undo:ask': nothing,
   'undo:answer': z.object({ yes: z.boolean() }),
   'round:next': nothing,
-  react: z.object({ id: z.number().int().min(0).max(3) }),
+  react: z.object({ id: z.number().int().min(0).max(REACTIONS.length - 1) }),
   'queue:join': z.object({ letters }),
   'queue:leave': nothing,
   'friend:invite': z.object({ playerId: z.uuid(), code }),
+  'chat:send': z.object({ playerId: z.uuid(), text: chatText }),
+  'chat:seen': z.object({ playerId: z.uuid() }),
 } as const;
 
 export type ClientEvent = keyof typeof clientMessages;
@@ -49,7 +54,7 @@ export type ErrorCode =
   | 'BAD_MESSAGE' | 'TOO_FAST' | 'SERVER_ERROR'
   | 'NOT_FOUND' | 'ROOM_FULL' | 'NOT_IN_ROOM'
   | 'BAD_WORDS' | 'NOT_PLAYING' | 'NOT_YOUR_TURN' | 'STALE' | 'NOT_ALLOWED'
-  | 'WRONG_LENGTH' | 'NOT_ONE_LETTER' | 'NOT_A_WORD' | 'ALREADY_USED' | 'BANNED';
+  | 'WRONG_LENGTH' | 'NOT_ONE_LETTER' | 'NOT_A_WORD' | 'CANT_CHECK' | 'ALREADY_USED' | 'BANNED';
 
 export type Ack<T = unknown> = ({ ok: true } & T) | { ok: false; code: ErrorCode };
 
@@ -58,10 +63,14 @@ export type AckData = {
   'room:join': { room: RoomView };
   'move:play': { version: number };
   'move:hint': { index: number; letter?: string; hints: number };
+  'chat:send': { message: ChatMessage };
 };
 export type AckFor<E extends ClientEvent> = Ack<E extends keyof AckData ? AckData[E] : unknown>;
 
 // ---- messages from the server
+
+/** `at` is the server's clock. */
+export type ChatMessage = { id: string; from: string; to: string; text: string; at: number };
 
 export type PlayerView = {
   id: string;
@@ -121,6 +130,8 @@ export type ServerEvents = {
   'queue:matched': (m: { code: string }) => void;
   reacted: (m: { slot: PlayerSlot; id: number }) => void;
   'friend:invited': (m: { from: { id: string; name: string; avatar: number }; code: string }) => void;
+  /** Goes to both people, on every phone and tab they have open. */
+  'chat:message': (m: { message: ChatMessage; name: string }) => void;
   'friend:changed': (m: Record<string, never>) => void;
   /** Addition to the documented list: this phone is out of the room, and why. */
   'room:closed': (m: { reason: 'noShow' | 'replaced' | 'gone' }) => void;
@@ -141,6 +152,8 @@ export type FriendStatus = 'online' | 'playing' | 'away';
 export type FriendView = {
   id: string; name: string; username: string; avatar: number;
   status: FriendStatus; lastSeenAt: string | null;
+  /** Messages from them not read yet. */
+  unread: number;
 };
 export type PersonView = { id: string; name: string; username: string; avatar: number };
 export type FriendsView = { friends: FriendView[]; asking: PersonView[]; asked: PersonView[] };

@@ -1,11 +1,11 @@
 import {
-  applyMove, bestSwaps, botDelay, botMove, BOTS, checkMove, goBack, hint as findHint, newLadder, pickPuzzle, status,
+  applyMove, bestSwaps, botDelay, botMove, BOTS, checkMove, goBack, hint as findHint, newLadder, status,
   type BotId, type Ladder, type PlayerSlot, type WordLength,
 } from '@rungle/shared';
 import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Dict } from './dict';
+import { askDictionary, newPuzzle, played, type Dict } from './dict';
 import type { GameActions, GameView } from './types';
 import { rejectText } from './words';
 
@@ -32,6 +32,7 @@ export const useLocalGames = create<Store>()(
 
 export function makeGame(dict: Dict, letters: WordLength, start: string, target: string, bot: BotId | null, firstTurn: PlayerSlot = 0): LocalGame {
   const ladder = newLadder(start, target);
+  played(letters, start, target);
   return {
     id: crypto.randomUUID?.() ?? String(Math.random()),
     letters, bot, ladder, firstTurn, turn: firstTurn, hints: 0, hintLevel: 0,
@@ -80,7 +81,13 @@ export function useLocalGame(mode: Mode, dict: Dict | null, onLeave: () => void)
 
   const actions: GameActions = {
     play: async (word) => {
-      const check = checkMove(game.ladder, word, dict.all);
+      let check = checkMove(game.ladder, word, dict.all);
+      if (!check.ok && check.reason === 'NOT_A_WORD') {
+        const found = await askDictionary(word);
+        if (found === 'unsure') return rejectText('CANT_CHECK', word, game.ladder);
+        if (useLocalGames.getState()[mode] !== game) return null; // the ladder changed while we asked
+        check = checkMove(game.ladder, word, dict.all);
+      }
       if (!check.ok) return rejectText(check.reason, word, game.ladder);
       place(game, word, ME);
       return null;
@@ -93,7 +100,7 @@ export function useLocalGame(mode: Mode, dict: Dict | null, onLeave: () => void)
     // Straight away here, and it is always your go next, so you can choose the step yourself.
     undo: () => set(mode, { ...game, ladder: goBack(game.ladder), turn: ME, hintLevel: 0 }),
     next: () => {
-      const [a, b] = pickPuzzle(dict.puzzles, game.ladder);
+      const [a, b] = newPuzzle(dict, game.letters);
       set(mode, makeGame(dict, game.letters, a, b, game.bot, game.bot && game.firstTurn === ME ? BOT : ME));
     },
     leave: () => { set(mode, null); onLeave(); },

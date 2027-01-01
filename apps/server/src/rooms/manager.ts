@@ -1,8 +1,8 @@
-import { checkPair, pickPuzzle, type PlayerSlot } from '@rungle/shared';
+import { checkPair, type PlayerSlot } from '@rungle/shared';
 import type { ClientData, ErrorCode, ServerEvents } from '@rungle/shared/protocol';
 import { randomInt } from 'node:crypto';
 import { ROOM_LIFE_MS, type FinishedGame, type Queries } from '../db/queries';
-import { words } from '../dictionary';
+import { isReal, newPuzzle, words } from '../dictionary';
 import { log } from '../log';
 import { Room } from './room';
 import type { Person, RoomState } from './state';
@@ -43,10 +43,13 @@ export class RoomManager {
   // ---- finding and making rooms
 
   async create(o: ClientData<'room:create'> & { kind?: RoomState['kind']; players: RoomState['players'] }): Promise<{ code: string } | { error: ErrorCode }> {
-    const { all, everyday, puzzles } = words[o.letters];
+    const { all, everyday } = words[o.letters];
     let start = o.start, target = o.target;
-    if (start === undefined || target === undefined) [start, target] = pickPuzzle(puzzles);
-    else if (!checkPair(start, target, o.letters, everyday, all).ok) return { error: 'BAD_WORDS' };
+    if (start === undefined || target === undefined) [start, target] = newPuzzle(o.players.flatMap((p) => (p ? [p.id] : [])), o.letters);
+    else {
+      if (start.length === o.letters && target.length === o.letters) await Promise.all([isReal(start), isReal(target)]);
+      if (!checkPair(start, target, o.letters, everyday, all).ok) return { error: 'BAD_WORDS' };
+    }
 
     let code: string;
     do code = Array.from({ length: 6 }, () => CODE_LETTERS[randomInt(CODE_LETTERS.length)]).join('');
@@ -128,6 +131,15 @@ export class RoomManager {
     for (const { room } of this.live.values()) {
       const slot = room.slotOf(playerId);
       if (slot !== null && room.online[slot] && room.state.status === 'playing') return true;
+    }
+    return false;
+  }
+
+  /** Two people with seats in the same open room, who have not chosen to leave it. They may chat. */
+  together(a: string, b: string): boolean {
+    for (const { room } of this.live.values()) {
+      const x = room.slotOf(a), y = room.slotOf(b);
+      if (x !== null && y !== null && !room.state.left[x] && !room.state.left[y]) return true;
     }
     return false;
   }

@@ -16,7 +16,7 @@ People can play with a friend through a link, with a random person anywhere, wit
 |---|---|
 | R1 | Start and target have the same length: 3, 4, 5 or 6 letters. |
 | R2 | A move changes exactly one letter. Letters are never added, removed or moved. |
-| R3 | Each new word must be in the word list. |
+| R3 | Each new word must be a real English word: in our word list, or found in the live dictionary. |
 | R4 | A word can appear once per ladder. The start word counts. |
 | R5 | In Together, players alternate. One move per turn. The room creator goes first, then first turn alternates on each new round. |
 | R6 | The game ends when a move produces the target word. |
@@ -126,7 +126,8 @@ P0 = needed for launch. P1 = soon after. P2 = later.
 Bots use everyday words only and wait 1 to 2 seconds before a move. If no everyday word works, they use the full list.
 
 ### 4.9 Safety with strangers (P0)
-- No free text chat anywhere. Reactions only: "Nice one!", "Hmm, tricky", "Oops, sorry", "Good game". At most one every 2 seconds.
+- Chat is allowed during the game (changed from "no free text" at the owner's request, see 4.12). Phone numbers, emails and links are hidden between strangers, rude words everywhere.
+- A report keeps the reported player's last 20 messages to the one reporting.
 - Report and block from the game screen and the results screen. Block takes effect at once.
 - Never show location, email, Google name or Google photo.
 - A short privacy page states what is stored. Players can delete their account from "Me".
@@ -136,9 +137,16 @@ Bots use everyday words only and wait 1 to 2 seconds before a move. If no everyd
 - "New words", "Share ladder" (text and link, without spoiling the middle words) and "Add as a friend".
 
 ### 4.11 Later
-- P1: installable app icon (PWA), sounds with a mute switch, vibration on placing a word.
+- P1: installable app icon (PWA).
 - P1: a friends invite as a phone notification.
 - P2: daily puzzle, streaks, group play for 3 to 6 people, Hindi and other languages.
+
+### 4.12 Chat, sounds and teasing
+- **Chat in a game** takes the keyboard's place, so the ladder stays in view. Tapping a letter in the word goes back to playing.
+- **Chat:** friends can write to each other any time, from the Friends screen or in a game. People who are not friends can write only while they share a game. Up to 300 letters, 8 messages in 10 seconds, kept for 30 days. A block ends it at once.
+- **Quick lines:** the four reactions plus teasing ones such as "Too slow!". At most one every 2 seconds.
+- **Teasing lines:** the game jokes after a wrong word or a long think, and bots comment on their moves. Always about the climb, never about the person. Can be switched off.
+- **Sounds and vibration:** tap, place, the other player's move, wrong word, hint, go back, message, last 5 seconds, win and lose. Each has a switch on the Me screen, and sound has a button in the game. iPhones do not let websites vibrate.
 
 ## 5. Screens
 
@@ -183,4 +191,4 @@ States without an image that must be built: server waking up, reconnecting, othe
 
 ## 8. Not in version 1
 
-Free text chat, voice, ads, payments, leaderboards, native apps, languages other than English.
+Group chat, pictures in chat, voice, ads, payments, leaderboards, native apps, languages other than English.

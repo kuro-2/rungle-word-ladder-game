@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyMove, bestRoute, bestSwaps, botMove, canGoBack, checkMove, checkPair, currentWord, goBack, hint,
-  neighbours, newLadder, pickPuzzle, route, status, type Ladder,
+  neighbours, newLadder, route, status, type Ladder,
 } from '../src';
 import { load } from './dict';
 
@@ -114,10 +114,6 @@ describe('choosing words', () => {
   it('refuses a pair with no ladder', () => {
     const lonely = [...four.all].find((w) => neighbours(w, four.all).length === 0)!;
     expect(check('WILD', lonely)).toMatchObject({ ok: false, problem: 'NO_ROUTE' });
-  });
-  it('does not repeat the last pair', () => {
-    const p = [['A', 'B', 3, ''], ['C', 'D', 3, '']] as [string, string, number, string][];
-    for (let i = 0; i < 20; i++) expect(pickPuzzle(p, { start: 'A', target: 'B' })[0]).toBe('C');
   });
 });
 

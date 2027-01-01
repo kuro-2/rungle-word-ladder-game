@@ -1,11 +1,11 @@
 import {
-  applyMove, bestSwaps, canGoBack, checkMove, goBack, hint as findHint, newLadder, otherSlot, pickPuzzle, status,
+  applyMove, bestSwaps, canGoBack, checkMove, goBack, hint as findHint, newLadder, otherSlot, status,
   type Ladder, type LadderStatus, type PlayerSlot,
 } from '@rungle/shared';
 import { GRACE_MS, type Ack, type AckData, type ErrorCode, type RoomView, type ServerEvents } from '@rungle/shared/protocol';
 import { randomUUID } from 'node:crypto';
 import type { FinishedGame } from '../db/queries';
-import { words } from '../dictionary';
+import { newPuzzle, played, words } from '../dictionary';
 import type { Person, RoomState } from './state';
 
 export type RoomLinks = {
@@ -56,6 +56,7 @@ export class Room {
   // ---- looking
 
   private get words() { return words[this.state.letters]; }
+  private get playerIds() { return this.state.players.flatMap((p) => (p ? [p.id] : [])); }
   private get race() { return this.state.style === 'race'; }
   private board(slot: PlayerSlot) { return this.race ? slot : 0; }
   private ladder(slot: PlayerSlot): Ladder { return this.state.ladders[this.board(slot)]!; }
@@ -136,6 +137,8 @@ export class Room {
     s.status = 'playing';
     s.turn = this.race ? null : s.firstTurn;
     s.lastMoveAt = Date.now();
+    const { start, target } = s.ladders[0]!;
+    played(this.playerIds, s.letters, start, target);
     this.startTimer();
     this.sync();
     this.links.changed();
@@ -194,13 +197,13 @@ export class Room {
     if (!this.race) s.turn = otherSlot(slot);
     if (won) this.stopTimer(); else if (!this.race) this.startTimer();
 
-    const played = {
+    const news = {
       move: ladder.moves[ladder.moves.length - 1]!, version: now, turn: s.turn, turnEndsAt: this.turnEndsAt,
       bestRoute: this.best(ladder), ladderStatus: this.about(ladder).status, now: Date.now(),
     };
-    this.links.emit(slot, 'move:played', played);
-    if (this.race) this.links.emit(otherSlot(slot), 'race:progress', { slot, toGo: played.bestRoute });
-    else this.links.emit(otherSlot(slot), 'move:played', played);
+    this.links.emit(slot, 'move:played', news);
+    if (this.race) this.links.emit(otherSlot(slot), 'race:progress', { slot, toGo: news.bestRoute });
+    else this.links.emit(otherSlot(slot), 'move:played', news);
 
     if (won) {
       this.end(this.race ? slot : null, 'solved');
@@ -276,7 +279,7 @@ export class Room {
     const s = this.state;
     if (s.status === 'waiting') return no('NOT_PLAYING');
     if (s.nextAskedBy === otherSlot(slot)) {
-      const [start, target] = pickPuzzle(this.words.puzzles, s.ladders[0], random);
+      const [start, target] = newPuzzle(this.playerIds, s.letters, random);
       s.firstTurn = otherSlot(s.firstTurn);
       s.round++;
       Object.assign(s, Room.board(s.style, s.letters, start, target));

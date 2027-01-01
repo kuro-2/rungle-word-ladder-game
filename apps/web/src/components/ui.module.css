@@ -25,3 +25,10 @@
 .noticeArt { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 150px; }
 .bob { animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-12px); } }
+
+.switches { display: flex; flex-direction: column; gap: 4px; }
+.switches button { min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 17px; }
+.switches span { position: relative; width: 56px; height: 32px; border-radius: 16px; background: var(--off-text); transition: background 120ms; }
+.switches span::after { content: ''; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 9px; background: #fff; transition: transform 120ms; }
+.switches button[aria-checked='true'] span { background: var(--me); }
+.switches button[aria-checked='true'] span::after { transform: translateX(24px); }

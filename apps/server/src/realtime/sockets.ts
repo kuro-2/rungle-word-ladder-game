@@ -1,13 +1,16 @@
 import { clientMessages, type AckFor, type ClientData, type ClientEvent, type ErrorCode, type ServerEvents } from '@rungle/shared/protocol';
+import { randomUUID } from 'node:crypto';
 import type { Server as HttpServer } from 'node:http';
 import { Server, type Socket } from 'socket.io';
 import { originAllowed } from '../config';
 import type { Queries } from '../db/queries';
 import { hashToken } from '../http/tokens';
 import { Limiter } from '../limits';
+import { isReal } from '../dictionary';
 import { log } from '../log';
 import { RoomManager, type Send } from '../rooms/manager';
 import type { Person } from '../rooms/state';
+import { tidy } from './chat';
 import { Presence } from './presence';
 import { Queue } from './queue';
 
@@ -39,6 +42,7 @@ export function startSockets(http: HttpServer, db: Queries): Live {
   let closing = false;
 
   const messages = new Limiter(20, 10_000);
+  const chats = new Limiter(8, 10_000);
   const newRooms = new Limiter(5, 60_000);
   const wrongCodes = new Limiter(20, 60_000);
 
@@ -94,7 +98,17 @@ export function startSockets(http: HttpServer, db: Queries): Live {
         return { ok: true, room: joined.room.view(joined.slot) };
       },
       'room:leave': () => { leaveRoom(socket, true); return { ok: true }; },
-      'move:play': ({ word, version }) => { const s = seat(); return s ? s.room.play(s.slot, word, version) : no('NOT_IN_ROOM'); },
+      'move:play': async ({ word, version }) => {
+        const s = seat();
+        if (!s) return no('NOT_IN_ROOM');
+        const answer = s.room.play(s.slot, word, version);
+        if (answer.ok || answer.code !== 'NOT_A_WORD') return answer;
+        // Not in our list. Ask the live dictionary, then play it as a new move: the room may have changed meanwhile.
+        const real = await isReal(word);
+        if (real !== 'yes') return real === 'no' ? answer : no('CANT_CHECK');
+        const now = seat();
+        return now?.room === s.room ? now.room.play(now.slot, word, version) : no('NOT_IN_ROOM');
+      },
       'move:hint': ({ level }) => { const s = seat(); return s ? s.room.hint(s.slot, level) : no('NOT_IN_ROOM'); },
       'undo:ask': () => { const s = seat(); return s ? s.room.askUndo(s.slot) : no('NOT_IN_ROOM'); },
       'undo:answer': ({ yes }) => { const s = seat(); return s ? s.room.answerUndo(s.slot, yes) : no('NOT_IN_ROOM'); },
@@ -110,6 +124,16 @@ export function startSockets(http: HttpServer, db: Queries): Live {
         presence.emit(friend, 'friend:invited', { from: { id, name, avatar }, code });
         return { ok: true };
       },
+      'chat:send': async ({ playerId: to, text }) => {
+        const friends = presence.areFriends(playerId, to);
+        if (to === playerId || presence.blocked(playerId).has(to) || !(friends || rooms.together(playerId, to))) return no('NOT_ALLOWED');
+        if (!chats.allow(playerId)) return no('TOO_FAST');
+        const message = { id: randomUUID(), from: playerId, to, text: tidy(text, friends), at: Date.now() };
+        await db.addMessage(message);
+        for (const id of [to, playerId]) presence.emit(id, 'chat:message', { message, name: me().name });
+        return { ok: true, message };
+      },
+      'chat:seen': async ({ playerId: them }) => { await db.markSeen(playerId, them); return { ok: true }; },
     };
 
     for (const event of Object.keys(clientMessages) as ClientEvent[]) {

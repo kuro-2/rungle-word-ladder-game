@@ -14,7 +14,7 @@ If they disagree: PRD wins on behaviour, ARCHITECTURE on technology, DESIGN on l
 - Game rules live only in `packages/shared/engine`. The server decides every online move.
 - Bot and Solo must work with the server off.
 - No scheduled database queries. `/healthz` never touches the database.
-- No free text chat.
+- Free text chat is allowed between friends, and between two people in the same game. Hide rude words everywhere, and contact details between strangers.
 - Never commit `.env` or real connection strings.
 - Match the pictures. Open the matching PNG before building a screen, and compare with a 390 x 844 screenshot after.
 - Files in `design/source` are reference only. Do not import them.

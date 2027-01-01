@@ -2,6 +2,7 @@ import type { FriendsView, FriendView } from '@rungle/shared/protocol';
 import { useCallback, useEffect, useState } from 'react';
 import { useOnline } from '../game/online';
 import { api, errorText } from './api';
+import { useChat } from './chat';
 import { useNet } from './online';
 
 /** Friends, reloaded when the server says something changed. Only while a screen shows them. */
@@ -15,7 +16,12 @@ export function useFriends(wanted = true) {
     if (!ready || !wanted) return;
     let live = true;
     api<FriendsView>('GET', '/friends').then(
-      (d) => { if (live) { setData(d); setError(''); } },
+      (d) => {
+        if (!live) return;
+        setData(d);
+        setError('');
+        useChat.setState((s) => ({ unread: Object.fromEntries(d.friends.map((f) => [f.id, s.open === f.id ? 0 : f.unread])) }));
+      },
       (e) => { if (live) setError(errorText(e)); },
     );
     return () => { live = false; };

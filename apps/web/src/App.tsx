@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Popups } from './components/Popups';
 import { AddFriend } from './screens/AddFriend';
 import { BotPick } from './screens/BotPick';
+import { Chat } from './screens/Chat';
 import { Finding } from './screens/Finding';
 import { Friends } from './screens/Friends';
 import { Home } from './screens/Home';
@@ -33,6 +34,7 @@ export const App = () => (
       <Route path="/solo/new" element={<Setup key="solo" mode="solo" />} />
       <Route path="/solo" element={<LocalGameScreen key="solo" mode="solo" />} />
       <Route path="/friends" element={<Friends />} />
+      <Route path="/chat/:id" element={<Chat />} />
       <Route path="/add/:username" element={<AddFriend />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -160,8 +160,10 @@ export function useOnlineGame(dict: Dict | null, leave: () => void, finishWithBo
   const actions: GameActions = {
     play: async (word) => {
       const check = checkMove(room.ladder, word, dict.all);
-      if (!check.ok) return rejectText(check.reason, word, room.ladder);
-      set({ pending: word });
+      // The server asks the live dictionary about words this phone doesn't know.
+      const unknown = !check.ok && check.reason === 'NOT_A_WORD';
+      if (!check.ok && !unknown) return rejectText(check.reason, word, room.ladder);
+      if (!unknown) set({ pending: word });
       const answer = await send('move:play', { word, version: room.version });
       if (answer.ok) return null;
       set({ pending: null });

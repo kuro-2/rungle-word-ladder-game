@@ -1,9 +1,9 @@
-import { BOTS, pickPuzzle, type BotId } from '@rungle/shared';
+import { BOTS, type BotId } from '@rungle/shared';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Button } from '../components/Button';
 import { LengthPicker, ScreenHeader } from '../components/ui';
-import { loadDict } from '../game/dict';
+import { loadDict, newPuzzle } from '../game/dict';
 import { makeGame, useLocalGames } from '../game/local';
 import { setLetters, usePrefs } from '../game/prefs';
 import css from './Forms.module.css';
@@ -33,7 +33,7 @@ export function BotPick() {
   const play = async () => {
     try {
       const dict = await loadDict(letters);
-      const [a, b] = pickPuzzle(dict.puzzles);
+      const [a, b] = newPuzzle(dict, letters);
       useLocalGames.getState().set('bot', makeGame(dict, letters, a, b, bot));
       void go('/bot', { replace: true });
     } catch {

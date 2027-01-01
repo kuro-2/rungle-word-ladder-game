@@ -1,20 +1,19 @@
-// Builds the word lists, meanings and suggested puzzles. No database or paid API needed.
-//   npm i -D word-list wordnet-db subtlex-word-frequencies
-//   node scripts/build-dictionary.mjs [outDir]      (default: apps/web/public/dict)
-// Writes for N = 3,4,5,6:
-//   <N>.json          { "WORD": ["BASE or empty", ["noun","meaning"], ...up to 3], ... }  every accepted word
-//   everyday-<N>.json ['WORD', ...]  common words: used by bots, hints and the best route
-//   puzzles-<N>.json  [ ["START","END",shortestSwaps,"easy|medium|hard"], ... ]           always solvable
+// Builds the word data the game carries, so play is instant and works with no internet.
+// Words missing here are checked live (packages/shared/src/words/lookup.ts). Puzzles are made while playing.
+//   npm run dict [outDir]      (default: apps/web/public/dict)
+// Writes <N>.txt for N = 3,4,5,6. Each line, split by tabs:
+//   WORD  level (1 accepted, 2 everyday, 3 may start or end a puzzle)  base word or empty  kind:meaning (up to 3)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { SLURS } from '../packages/shared/src/words/slurs.ts';
 const require = createRequire(path.join(process.cwd(), 'package.json'));
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2] ?? 'apps/web/public/dict';
 fs.mkdirSync(out, { recursive: true });
 
-const words = fs.readFileSync(path.join(process.cwd(), 'node_modules/word-list/words.txt'), 'utf8').split('\n');
+const safe = fs.readFileSync(path.join(process.cwd(), 'node_modules/word-list/words.txt'), 'utf8').split('\n');
 const freq = new Map(require('subtlex-word-frequencies').map((x) => [x.word.toLowerCase(), x.count]));
 const { _note, _irregular: irregular, ...extra } = JSON.parse(fs.readFileSync(path.join(here, 'extra-definitions.json'), 'utf8'));
 
@@ -50,33 +49,34 @@ function entry(w) {
   return ['']; // valid word, no meaning available
 }
 
-const near = (w, set) => { const r = []; for (let i = 0; i < w.length; i++) for (let c = 97; c < 123; c++) { const x = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1); if (x !== w && set.has(x)) r.push(x); } return r; };
-let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 // names and places (Berlin, Martin) are capitalised in WordNet's data files
 const isName = (w) => { const s = (senses.get(w) ?? [])[0]; if (!s) return false; const line = data[s.pos].toString('utf8', s.offset, data[s.pos].indexOf(10, s.offset)).split('| ')[0].split(' '); return line.includes(w[0].toUpperCase() + w.slice(1)); };
 const isPlural = (w) => /[^s]s$/.test(w) && w.length > 3 && (senses.has(w.slice(0, -1)) || senses.has(w.replace(/es$/, '')));
-const GRIM = new Set('sucker bastard pope jew dope booze whip slave enemy cancer dead died kill hell damn hate guns gun bomb drug gore corpse coffin murder hooker hung blood death'.split(' '));
+const GRIM = new Set('sucker bastard pope jew dope booze whip slave enemy cancer dead died kill hell damn hate guns gun bomb drug gore corpse coffin murder hooker hung blood death pimp lynch naked nude kidnap casket scalp stab grave tomb loser idiot moron stupid ugly fatty drunk drugs crack weed opium heroin terror victim hostage nazi racist suicide poison cocaine virgin tumor devil satan demon batman'.split(' '));
+
+// The word-list package leaves out every word its makers found rude, and many innocent ones with them (PAWN, LUST, SNATCH).
+// Everything ordinary in WordNet goes back in, with its common forms. Those are accepted but never suggested.
+const isOrdinary = (w) => (senses.get(w) ?? []).some((s) => data[s.pos].toString('utf8', s.offset, data[s.pos].indexOf(10, s.offset)).split('| ')[0].split(' ').some((x) => x.replace(/\(.*/, '') === w));
+const suggested = new Set(safe);
+const more = new Set([...senses.keys()].filter((w) => /^[a-z]{3,6}$/.test(w) && !suggested.has(w) && isOrdinary(w)));
+const baseOf = (w) => RULES.filter(([re]) => re.test(w)).map(([re, to]) => w.replace(re, to)).find((b) => b.length > 2 && more.has(b));
+const forms = [...freq.keys()].filter((w) => /^[a-z]{3,6}$/.test(w) && !suggested.has(w) && !more.has(w) && baseOf(w));
+const words = [...new Set([...safe, ...more, ...forms])].filter((w) => !SLURS.has(w.toUpperCase())).sort();
+console.log(`added back: ${more.size} words and ${forms.length} forms`);
 
 for (const N of [3, 4, 5, 6]) {
-  const list = words.filter((w) => w.length === N);
-  const dict = Object.fromEntries(list.map((w) => [w, entry(w)]));
-  fs.writeFileSync(path.join(out, `${N}.json`), JSON.stringify(Object.fromEntries(Object.entries(dict).map(([w, [b, ...m]]) => [w.toUpperCase(), [b.toUpperCase(), ...m]]))));
-  // suggested puzzles are solvable with everyday words only
-  const common = new Set(list.filter((w) => (freq.get(w) ?? 0) >= 50 && dict[w].length > 1));
-  fs.writeFileSync(path.join(out, `everyday-${N}.json`), JSON.stringify([...common].map((w) => w.toUpperCase())));
-  const ends = [...common].filter((w) => (freq.get(w) ?? 0) >= 400 && !dict[w][0] && dict[w][1][0] === 'noun' && !GRIM.has(w) && !isName(w) && !isPlural(w));
-  const puzzles = [], seen = new Set();
-  for (let tries = 0; tries < 6000 && puzzles.length < 400; tries++) {
-    const a = ends[Math.floor(rnd() * ends.length)];
-    const dist = new Map([[a, 0]]), q = [a];
-    for (const w of q) for (const n of near(w, common)) if (!dist.has(n)) { dist.set(n, dist.get(w) + 1); q.push(n); }
-    const goals = ends.filter((w) => dist.get(w) >= 3 && dist.get(w) <= 9 && !seen.has(a + w));
-    if (!goals.length) continue;
-    const b = goals[Math.floor(rnd() * goals.length)], d = dist.get(b);
-    seen.add(a + b);
-    puzzles.push([a.toUpperCase(), b.toUpperCase(), d, d <= 4 ? 'easy' : d <= 6 ? 'medium' : 'hard']);
-  }
-  fs.writeFileSync(path.join(out, `puzzles-${N}.json`), JSON.stringify(puzzles));
-  const noMeaning = list.filter((w) => dict[w].length === 1).length;
-  console.log(`${N} letters: ${list.length} words, ${noMeaning} without a meaning, ${common.size} everyday words, ${puzzles.length} puzzles`);
+  const count = { 1: 0, 2: 0, 3: 0 };
+  let noMeaning = 0;
+  const lines = words.filter((w) => w.length === N).map((w) => {
+    const [base, ...senseList] = entry(w);
+    const seen = freq.get(w) ?? 0;
+    const everyday = suggested.has(w) && seen >= 50 && senseList.length > 0;
+    const end = everyday && seen >= 150 && !base && senseList[0][0] !== 'other' && !GRIM.has(w) && !isName(w) && !isPlural(w);
+    const level = end ? 3 : everyday ? 2 : 1;
+    count[level]++;
+    if (!senseList.length) noMeaning++;
+    return [w.toUpperCase(), level, base.toUpperCase(), ...senseList.map(([kind, text]) => `${kind}:${text.replace(/\s+/g, ' ')}`)].join('\t');
+  });
+  fs.writeFileSync(path.join(out, `${N}.txt`), lines.join('\n') + '\n');
+  console.log(`${N} letters: ${lines.length} words, ${noMeaning} without a meaning, ${count[2] + count[3]} everyday, ${count[3]} can start or end a puzzle`);
 }

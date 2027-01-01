@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { dropInvite, leaveQueue, takeMatch, useOnline } from '../game/online';
 import { useNow } from '../game/useNow';
+import { dropLatest, useChat } from '../net/chat';
 import { Avatar } from './Avatar';
 import { Button } from './Button';
 import css from './Popups.module.css';
@@ -11,6 +12,7 @@ export function Popups() {
   const match = useOnline((s) => s.match);
   const invite = useOnline((s) => s.invite);
   const elsewhere = useOnline((s) => s.elsewhere);
+  const message = useChat((s) => (s.latest && s.latest.from !== s.playing && s.latest.from !== s.open ? s.latest : null));
   const go = useNavigate();
   const looking = useLocation().pathname === '/anyone';
   const now = useNow(!!match && !looking);
@@ -44,5 +46,12 @@ export function Popups() {
       </div>
     );
   }
+  if (message)
+    return (
+      <div className={css.card} role="status" aria-label={`Message from ${message.name}`}>
+        <p><b>{message.name}</b><br />{message.text.length > 90 ? `${message.text.slice(0, 90)}...` : message.text}</p>
+        <div><Button size="small" onClick={() => { dropLatest(); void go(`/chat/${message.from}`); }}>Open chat</Button><Button size="small" tone="sky" onClick={dropLatest}>Not now</Button></div>
+      </div>
+    );
   return null;
 }

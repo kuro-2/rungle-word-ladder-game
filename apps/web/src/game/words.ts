@@ -5,6 +5,7 @@ export function rejectText(code: string, word: string, ladder: Ladder): string {
   if (word === currentWord(ladder)) return 'That is the same word.';
   switch (code) {
     case 'NOT_A_WORD': return `${word} isn't in our word list.`;
+    case 'CANT_CHECK': return `We couldn't check ${word} just now. Try another word.`;
     case 'ALREADY_USED': return `${word} is already on the ladder.`;
     case 'BANNED': return `${word} was taken off this ladder. Try another word.`;
     case 'NOT_ONE_LETTER': return 'Change just one letter.';

@@ -1,9 +1,10 @@
-import { and, eq, inArray, lt, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 import { randomInt, randomUUID } from 'node:crypto';
 import type { Ladder } from '@rungle/shared';
+import type { ChatMessage } from '@rungle/shared/protocol';
 import type { RoomState } from '../rooms/state';
 import { retry, type Db } from './index';
-import { blocks, friendships, games, players, reports, rooms, sessions } from './schema';
+import { blocks, friendships, games, messages, players, reports, rooms, sessions } from './schema';
 
 export type Player = typeof players.$inferSelect;
 export type FinishedGame = {
@@ -14,6 +15,8 @@ export type FinishedGame = {
 export const SESSION_DAYS = 180;
 const DAY = 86_400_000;
 export const ROOM_LIFE_MS = DAY;
+const CHAT_LIFE_MS = 30 * DAY;
+const CHAT_SHOWN = 100;
 const pair = (x: string, y: string) => (x < y ? { a: x, b: y } : { a: y, b: x });
 const isPair = (x: string, y: string) => { const p = pair(x, y); return and(eq(friendships.a, p.a), eq(friendships.b, p.b)); };
 
@@ -95,6 +98,8 @@ export class Queries {
       await tx.update(games).set({ player1: into }).where(eq(games.player1, guest));
       await tx.update(games).set({ player2: into }).where(eq(games.player2, guest));
       await tx.update(games).set({ winner: into }).where(eq(games.winner, guest));
+      await tx.update(messages).set({ sender: into }).where(eq(messages.sender, guest));
+      await tx.update(messages).set({ recipient: into }).where(eq(messages.recipient, guest));
       await tx.update(reports).set({ reported: into }).where(eq(reports.reported, guest));
       await tx.update(reports).set({ reporter: into }).where(eq(reports.reporter, guest));
       await tx.delete(rooms).where(or(eq(rooms.player1, guest), eq(rooms.player2, guest)));
@@ -144,7 +149,29 @@ export class Queries {
     return rows.map((r) => (r.blocker === id ? r.blocked : r.blocker));
   }
   async report(reporter: string, reported: string, reason: string, roomCode: string | null): Promise<void> {
-    await retry(() => this.db.insert(reports).values({ id: randomUUID(), reporter, reported, reason, roomCode, createdAt: new Date() }));
+    const said = await retry(() => this.db.select().from(messages).where(and(eq(messages.recipient, reporter), eq(messages.sender, reported))).orderBy(desc(messages.createdAt)).limit(20));
+    const proof = said.length ? said.reverse().map((m) => ({ text: m.text, at: m.createdAt.getTime() })) : null;
+    await retry(() => this.db.insert(reports).values({ id: randomUUID(), reporter, reported, reason, roomCode, messages: proof, createdAt: new Date() }));
+  }
+
+  // ---- chat
+
+  async addMessage(m: ChatMessage): Promise<void> {
+    await retry(() => this.db.insert(messages).values({ id: m.id, sender: m.from, recipient: m.to, text: m.text, createdAt: new Date(m.at) }).onConflictDoNothing());
+  }
+  /** The last messages between two people, oldest first. */
+  async chat(me: string, them: string): Promise<ChatMessage[]> {
+    const rows = await retry(() => this.db.select().from(messages)
+      .where(or(and(eq(messages.sender, me), eq(messages.recipient, them)), and(eq(messages.sender, them), eq(messages.recipient, me))))
+      .orderBy(desc(messages.createdAt)).limit(CHAT_SHOWN));
+    return rows.reverse().map((m) => ({ id: m.id, from: m.sender, to: m.recipient, text: m.text, at: m.createdAt.getTime() }));
+  }
+  async markSeen(me: string, them: string): Promise<void> {
+    await retry(() => this.db.update(messages).set({ seen: true }).where(and(eq(messages.recipient, me), eq(messages.sender, them), eq(messages.seen, false))));
+  }
+  async unread(me: string): Promise<Map<string, number>> {
+    const rows = await retry(() => this.db.select({ from: messages.sender, n: count() }).from(messages).where(and(eq(messages.recipient, me), eq(messages.seen, false))).groupBy(messages.sender));
+    return new Map(rows.map((r) => [r.from, r.n]));
   }
 
   // ---- rooms and finished games
@@ -174,5 +201,6 @@ export class Queries {
   }
   async cleanRooms(): Promise<void> {
     await retry(() => this.db.delete(rooms).where(lt(rooms.expiresAt, new Date())));
+    await retry(() => this.db.delete(messages).where(lt(messages.createdAt, new Date(Date.now() - CHAT_LIFE_MS))));
   }
 }

@@ -15,5 +15,5 @@ export function LocalGameScreen({ mode }: { mode: 'solo' | 'bot' }) {
   if (!saved) return <Navigate to={`/${mode}/new`} replace />;
   if (failed) return <Notice title="No internet" text={`Go online once to load the ${saved.letters}-letter words. Your ladder is safe.`} face={2}><Button onClick={retry}>Try again</Button></Notice>;
   if (!game || !dict) return <Notice title="One moment" text="Getting your ladder ready." busy face={face} />;
-  return <GameScreen {...game} dict={dict} myFace={face} />;
+  return <GameScreen {...game} dict={dict} myFace={face} bot={saved.bot} />;
 }

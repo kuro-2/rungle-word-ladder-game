@@ -1,17 +1,21 @@
 import { expect, type Browser, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import { route } from '../packages/shared/src/engine/engine';
+import { readWords, type WordList } from '../packages/shared/src/words/wordlist';
 
-const read = (f: string) => JSON.parse(fs.readFileSync(`apps/web/public/dict/${f}.json`, 'utf8'));
-const lists = new Map<number, { everyday: Set<string>; all: Set<string> }>();
+const lists = new Map<number, WordList>();
 const words = (n: number) => {
-  if (!lists.has(n)) lists.set(n, { everyday: new Set(read(`everyday-${n}`)), all: new Set(Object.keys(read(String(n)))) });
+  if (!lists.has(n)) lists.set(n, readWords(fs.readFileSync(`apps/web/public/dict/${n}.txt`, 'utf8')));
   return lists.get(n)!;
 };
 
 /** A new phone with its own storage, already named. */
 export async function phone(browser: Browser, name: string, face = 0): Promise<Page> {
   const page = await (await browser.newContext()).newPage();
+  // Tests never depend on the real Wiktionary. DOSA is a word there, the rest are not.
+  await page.route('https://en.wiktionary.org/**', (r) => (r.request().url().endsWith('/dosa')
+    ? r.fulfill({ json: { en: [{ partOfSpeech: 'Noun', definitions: [{ definition: 'A thin South Indian pancake.' }] }] }, headers: { 'access-control-allow-origin': '*' } })
+    : r.fulfill({ status: 404, json: {}, headers: { 'access-control-allow-origin': '*' } })));
   page.on('pageerror', (e) => { throw e; });
   await page.addInitScript(([n, f]) => {
     if (!localStorage.getItem('rungle.session')) localStorage.setItem('rungle.session', JSON.stringify({ state: { name: n, avatar: f, token: null, me: null }, version: 1 }));

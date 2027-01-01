@@ -1,4 +1,4 @@
-import { avatarSchema, nameSchema, profileSchema, REPORT_REASONS, type FriendsView, type HttpError, type Me, type SignedIn } from '@rungle/shared/protocol';
+import { avatarSchema, nameSchema, profileSchema, REPORT_REASONS, type ChatMessage, type FriendsView, type HttpError, type Me, type SignedIn } from '@rungle/shared/protocol';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
@@ -100,10 +100,11 @@ export function addRoutes(app: FastifyInstance, db: Queries, live: Live, checkGo
   app.get('/friends', async (req): Promise<FriendsView> => {
     const me = await must(req);
     const view: FriendsView = { friends: [], asking: [], asked: [] };
+    const unread = await db.unread(me.id);
     for (const { person: p, status, askedBy } of await db.friendRows(me.id)) {
       const person = { id: p.id, name: p.name, username: p.username, avatar: p.avatar };
       if (status === 'pending') (askedBy === me.id ? view.asked : view.asking).push(person);
-      else view.friends.push({ ...person, status: !presence.online(p.id) ? 'away' : rooms.isPlaying(p.id) ? 'playing' : 'online', lastSeenAt: p.lastSeenAt?.toISOString() ?? null });
+      else view.friends.push({ ...person, status: !presence.online(p.id) ? 'away' : rooms.isPlaying(p.id) ? 'playing' : 'online', lastSeenAt: p.lastSeenAt?.toISOString() ?? null, unread: unread.get(p.id) ?? 0 });
     }
     view.friends.sort((a, b) => a.name.localeCompare(b.name));
     return view;
@@ -135,6 +136,16 @@ export function addRoutes(app: FastifyInstance, db: Queries, live: Live, checkGo
     await db.removeFriend(me.id, id);
     presence.setFriends(me.id, id, false);
     return { ok: true };
+  });
+
+  /** Opening a chat also marks it read. */
+  app.get('/chats/:id', async (req): Promise<{ messages: ChatMessage[] }> => {
+    const me = await must(req);
+    const id = idIn(req);
+    const friends = (await db.friendRows(me.id)).some((f) => f.person.id === id && f.status === 'accepted');
+    if (!friends && (!rooms.together(me.id, id) || (await db.blockedWith(me.id)).includes(id))) throw new Refused('NOT_FOUND');
+    await db.markSeen(me.id, id);
+    return { messages: await db.chat(me.id, id) };
   });
 
   app.post('/blocks/:id', async (req) => {

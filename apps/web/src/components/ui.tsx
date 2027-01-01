@@ -1,9 +1,11 @@
 import { LENGTHS, type WordLength } from '@rungle/shared';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
+import { useChat } from '../net/chat';
 import { Avatar } from './Avatar';
 import { Button } from './Button';
 import { BackIcon } from './icons';
+import chat from './Chat.module.css';
 import css from './ui.module.css';
 
 export function BackLink({ to = '/', label = 'Back' }: { to?: string; label?: string }) {
@@ -24,11 +26,14 @@ export function LengthPicker({ value, onPick, edge, inkOn, compact }: { value: W
   );
 }
 
+export const Badge = ({ n }: { n: number }) => (n > 0 ? <span className={chat.badge} aria-label={`${n} new`}>{n > 9 ? '9+' : n}</span> : null);
+
 export function BottomNav() {
+  const unread = useChat((s) => Object.values(s.unread).reduce((a, b) => a + b, 0));
   return (
     <nav className={css.nav} aria-label="Main">
       <NavLink to="/" end>Play</NavLink>
-      <NavLink to="/friends">Friends</NavLink>
+      <NavLink to="/friends">Friends<Badge n={unread} /></NavLink>
       <NavLink to="/me">Me</NavLink>
     </nav>
   );

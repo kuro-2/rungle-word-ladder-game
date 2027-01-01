@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Avatar, FACES } from '../components/Avatar';
 import { Button, TextButton } from '../components/Button';
+import { Switches } from '../components/Switches';
 import { BottomNav, ConfirmSheet } from '../components/ui';
 import { useLocalGames } from '../game/local';
 import { api, ApiError, errorText } from '../net/api';
@@ -94,6 +95,7 @@ export function MeScreen() {
               : <GoogleSignIn name={name} face={face} onError={setError} onDone={() => void go(next ?? '/', { replace: true })} />)}
           </div>
         </form>
+        {!newcomer && <Switches />}
         {!newcomer && (
           <div style={{ textAlign: 'center' }}>
             {session.me && <p className={css.note}>Your username is <b>{session.me.username}</b></p>}

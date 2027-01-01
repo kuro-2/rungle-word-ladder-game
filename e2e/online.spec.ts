@@ -73,7 +73,7 @@ test('going back one needs a yes, reactions arrive, and a bot can finish', async
   await a.keyboard.press(word[[...start].findIndex((c, i) => c !== word[i])]!);
   await a.keyboard.press('Enter');
   await expect(a.getByText(`${word} was taken off this ladder. Try another word.`)).toBeVisible();
-  await b.getByRole('button', { name: 'Send a reaction' }).click();
+  await b.getByRole('button', { name: 'Chat with Aarav' }).click();
   await b.getByRole('button', { name: 'Nice one!' }).click();
   await a.keyboard.press('Escape');
   await expect(b.getByText('You said: Nice one!')).toBeVisible();
@@ -102,6 +102,7 @@ test('two strangers match, finish and become friends', async ({ browser }) => {
   await expect(a.getByText('Quack')).toBeVisible();
 
   // Block takes effect at once.
+  await a.getByRole('link', { name: 'Chat with Quack' }).click();
   await a.getByRole('button', { name: 'More about Quack' }).click();
   await a.getByRole('button', { name: 'Report or block' }).click();
   await a.getByRole('button', { name: 'Block Quack' }).click();

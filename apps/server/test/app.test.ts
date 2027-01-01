@@ -3,14 +3,17 @@ import type { AddressInfo } from 'node:net';
 import { io, type Socket } from 'socket.io-client';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app';
-import { openDb } from '../src/db/index';
+import { eq } from 'drizzle-orm';
+import { openDb, type Db } from '../src/db/index';
+import { reports } from '../src/db/schema';
 
-let server: Awaited<ReturnType<typeof buildApp>>, closeDb: () => Promise<void>, url: string;
+let server: Awaited<ReturnType<typeof buildApp>>, closeDb: () => Promise<void>, url: string, database: Db;
 const sockets: Socket[] = [];
 
 beforeAll(async () => {
   const { db, close } = await openDb('', 'memory');
   closeDb = close;
+  database = db;
   server = await buildApp(db, async (t) => (t.startsWith('google-') ? t : null));
   await server.app.listen({ port: 0, host: '127.0.0.1' });
   url = `http://127.0.0.1:${(server.app.server.address() as AddressInfo).port}`;
@@ -108,6 +111,49 @@ describe('friends', () => {
     expect((await friends(a)).asking).toEqual([]);
     expect((await ask(sa, 'room:join', { code })).code).toBe('NOT_FOUND');
     expect((await call(a, 'POST', '/reports', { playerId: b.me.id, reason: 'annoying', roomCode: code })).status).toBe(200);
+  });
+});
+
+describe('chat', () => {
+  type Said = { message: { text: string; from: string }; name: string };
+  const history = async (who: SignedIn, them: SignedIn) => call<{ messages: { text: string }[]; error?: string }>(who, 'GET', `/chats/${them.me.id}`);
+  const say = (s: Socket, to: SignedIn, text: string) => ask(s, 'chat:send', { playerId: to.me.id, text });
+  it('friends chat, see what they missed, and a block ends it', async () => {
+    const a = await guest('Chatter'), b = await guest('Listener');
+    await call(a, 'POST', '/friends', { username: b.me.username });
+    const sa = await connect(a);
+    expect((await say(sa, b, 'hello')).code).toBe('NOT_ALLOWED'); // not friends yet
+    await call(b, 'POST', `/friends/${a.me.id}/accept`);
+    expect((await say(sa, b, '  hi\n there ')).ok).toBe(true); // they are away, so it waits
+    expect((await friends(b)).friends[0]!.unread).toBe(1);
+    expect((await history(b, a)).data.messages.map((m) => m.text)).toEqual(['hi there']);
+    expect((await friends(b)).friends[0]!.unread).toBe(0);
+    const sb = await connect(b), heard = next<Said>(sa, 'chat:message');
+    await say(sb, a, 'see www.example.com');
+    expect(await heard).toMatchObject({ name: 'Listener', message: { text: 'see www.example.com', from: b.me.id } });
+    expect((await say(sb, a, '   ')).code).toBe('BAD_MESSAGE');
+    expect((await say(sb, a, 'x'.repeat(301))).code).toBe('BAD_MESSAGE');
+    await call(a, 'POST', `/blocks/${b.me.id}`);
+    expect((await say(sb, a, 'hey')).code).toBe('NOT_ALLOWED');
+    expect((await history(b, a)).status).toBe(404);
+  });
+  it('strangers chat only while they share a game, without contact details, and reports keep proof', async () => {
+    const a = await guest('Unknown'), b = await guest('Nobody'), c = await guest('Outsider');
+    const sa = await connect(a), sb = await connect(b), sc = await connect(c);
+    const { code } = (await ask(sa, 'room:create', { letters: 4, style: 'together', timer: 0 })) as unknown as { code: string };
+    await ask(sa, 'room:join', { code });
+    await ask(sb, 'room:join', { code });
+    const heard = next<Said>(sb, 'chat:message');
+    await say(sa, b, 'you fuck, mail me at me@site.com or +91 98765 43210');
+    const { text } = (await heard).message;
+    expect(text).not.toMatch(/fuck|site|98765/);
+    expect(text).toMatch(/^you \*+, mail me at/);
+    expect((await say(sc, a, 'hi')).code).toBe('NOT_ALLOWED');
+    expect((await history(c, a)).status).toBe(404);
+    await call(b, 'POST', '/reports', { playerId: a.me.id, reason: 'annoying', roomCode: code });
+    expect((await database.select().from(reports).where(eq(reports.reported, a.me.id)))[0]!.messages).toMatchObject([{ text }]);
+    for (let i = 0; i < 8; i++) await say(sb, a, `line ${i}`);
+    expect((await say(sb, a, 'one more')).code).toBe('TOO_FAST');
   });
 });
 

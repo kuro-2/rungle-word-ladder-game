@@ -19,4 +19,4 @@ export type LadderStatus = 'playing' | 'won' | 'stuck' | 'noRoute';
 /** Anything that can answer "is this a word?": a Set, or a Map with meanings. */
 export type WordSet = { has(word: string): boolean };
 
-export type Puzzle = [start: string, target: string, swaps: number, level: string];
+export type Puzzle = [start: string, target: string, swaps: number];
